@@ -318,7 +318,7 @@ export function DayPanel({
             !
           </span>
         )}
-        <DeadlineBadge at={e.deadline} />
+        <DeadlineBadge at={e.deadline} from={e.start} />
         <span className="dx-title">
           {e.title || "(bez tytułu)"}
           <EstSuffix min={e.estimate} />

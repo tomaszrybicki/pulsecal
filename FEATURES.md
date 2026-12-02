@@ -223,9 +223,11 @@ logowanie Google bez własnego serwera (Google Identity Services).
   wybranej godziny; przy końcu lista zaczyna się od startu i pokazuje długość („16:30 (1 godz.)”). Można też
   wpisać „9”, „930”, „9:30”, „21” i Enter (Esc cofa). Na iPhonie systemowe kółko.
 - **Deadline:** „+ ustaw deadline” w pełnej edycji (domyślnie za tydzień, data z kalendarzyka, „×” usuwa).
-  Na wpisie w mapie, miesiącu i przeglądzie dnia widać wtedy plakietkę z liczbą dni: „12d”, „2d”, „dziś”,
-  po terminie „−1d” (lekko pulsuje). Powyżej progu z ustawień (domyślnie 7 dni) niebieska, poniżej od
-  bursztynowej do czerwonej, po terminie ciemnoczerwona. Synchronizuje się z Google (ukryte dane wpisu).
+  Na wpisie w mapie, miesiącu i przeglądzie dnia widać wtedy plakietkę z liczbą dni **od dnia, na który wpis
+  jest zaplanowany, do deadline'u** („12d”, „2d”, „0d” = w dniu deadline'u), więc przeniesienie wpisu zmienia
+  liczbę. Wpis zaplanowany po deadlinie ma minus („−2d”, lekko pulsuje). Powyżej progu z ustawień (domyślnie
+  7 dni) niebieska, poniżej od bursztynowej do czerwonej, po terminie ciemnoczerwona. Synchronizuje się
+  z Google (ukryte dane wpisu).
 - **Zamykanie:**
   - kliknięcie obok albo Esc zapisuje zmiany w istniejącym wpisie;
   - „Anuluj” zamyka bez zapisu.

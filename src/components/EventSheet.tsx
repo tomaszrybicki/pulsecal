@@ -253,7 +253,7 @@ export function EventSheet({
               ) : (
                 <DateField label="Deadline" value={draft.deadline} onChange={(day) => onChange({ ...draft, deadline: day })} />
               )}
-              <DeadlineBadge at={draft.deadline} />
+              <DeadlineBadge at={draft.deadline} from={draft.start} />
               <button
                 type="button"
                 className="deadline-clear"

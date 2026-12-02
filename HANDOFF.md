@@ -116,6 +116,11 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.56.1: deadline counter relative to the event's day
+- `DeadlineBadge` now takes `from` (event / draft start) and shows `daysLeft(deadline, from)`; negative = the
+  event is scheduled after its deadline. Label for 0 is „0d”. `DeadlineContext.today` is no longer used by the
+  badge (kept in the context, App still fills it).
+
 ## v0.56.0: slingshot on „>>” + tutorial notes
 - `components/Slingshot.tsx`: `useSlingshot()` = one controller per DayPanel (the row of a moved event unmounts at
   once, the fire animation must finish), overlay via portal to <body> (the panel has a transform).

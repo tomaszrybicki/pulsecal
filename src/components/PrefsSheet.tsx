@@ -145,8 +145,9 @@ export function PrefsSheet(p: Props) {
             ))}
         </div>
         <p className="hint">
-          Deadline ustawisz w pełnej edycji wpisu. Na wpisie w kalendarzu widać wtedy, ile dni zostało: powyżej {dlDays}{" "}
-          {dlDays === 1 ? "dnia" : "dni"} niebiesko, im bliżej, tym bardziej czerwono, a po terminie z minusem.
+          Deadline ustawisz w pełnej edycji wpisu. Na wpisie w kalendarzu widać wtedy, ile dni jest od dnia wpisu do
+          deadline'u (przeniesienie wpisu zmienia liczbę): powyżej {dlDays} {dlDays === 1 ? "dnia" : "dni"} niebiesko, im
+          bliżej, tym bardziej czerwono, a gdy wpis wypada po deadlinie — z minusem.
         </p>
       </section>
 

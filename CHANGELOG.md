@@ -3,6 +3,14 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.56.1] – 2026-12-02: licznik deadline'u od dnia wpisu
+
+- **Licznik dni do deadline'u liczy się od dnia, na który wpis jest zaplanowany**, a nie od dzisiaj. Wpis
+  na piątek z deadline'em w niedzielę pokazuje „2d”; po przeniesieniu na sobotę „1d”. Wpis zaplanowany po
+  deadlinie dostaje minus (np. „−2d”) i ciemnoczerwoną, lekko pulsującą plakietkę, więc od razu widać, że
+  wypada za późno. W dniu deadline'u jest „0d” (zamiast „dziś”). Tak samo w podglądzie w pełnej edycji
+  (zmiana daty startu od razu zmienia liczbę).
+
 ## [0.56.0] – 2026-12-02: proca na „>>” w przeglądzie dnia
 
 - **Proca na „>>”:** w przeglądzie dnia przytrzymaj „>>” przy wpisie (albo od razu pociągnij kursor w górę)

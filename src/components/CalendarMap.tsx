@@ -611,7 +611,7 @@ function CalendarMapImpl({
                   }}
                 >
                   <strong>
-                    <DeadlineBadge at={e.deadline} />
+                    <DeadlineBadge at={e.deadline} from={e.start} />
                     <TagDots tags={e.tags} />
                     {e.title || "(bez tytułu)"}
                     <EstSuffix min={e.estimate} />
@@ -681,7 +681,7 @@ function CalendarMapImpl({
                     }}
                   >
                     <strong>
-                      <DeadlineBadge at={e.deadline} />
+                      <DeadlineBadge at={e.deadline} from={e.start} />
                       <TagDots tags={e.tags} />
                       {e.title || "(bez tytułu)"}
                       <EstSuffix min={e.estimate} />

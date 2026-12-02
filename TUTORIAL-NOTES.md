@@ -26,7 +26,8 @@ Format wpisu: **gdzie** → **co zrobić** → **co się stanie**, w nawiasie we
 - **„!” na początku tytułu** daje tag „ważne” (czerwony „!” w przeglądzie dnia).
 - **Prawy przycisk myszy na wpisie**: menu z kolorami, tagami, „Edytuj”, „Usuń”.
 - **Pole godziny** (v0.55.0): można wpisać „930”, „9”, „21” i Enter; przy godzinie końca lista pokazuje długość.
-- **Deadline** (v0.55.0): plakietka z liczbą dni na wpisie, kolor zależny od progu w ustawieniach.
+- **Deadline** (v0.55.0, v0.56.1): plakietka z liczbą dni od dnia wpisu do deadline'u — przenieś wpis i patrz,
+  jak się zmienia; minus = wpis wypada po terminie. Kolor zależy od progu w ustawieniach.
 - **„wyłącz podpowiedź”** (v0.51.0) przy liczniku ↷: wpis przestaje pytać o „prosty krok” po N przeniesieniach.
 
 ### Kalendarz

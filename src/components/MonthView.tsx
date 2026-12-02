@@ -402,7 +402,7 @@ function ChipBody({ e, bar }: { e: CalEvent; bar: boolean }) {
       {!bar && <i className="dot" />}
       <TagDots tags={e.tags} max={3} />
       {!e.allDay && <span className="t">{formatClock(new Date(e.start))}</span>}
-      <DeadlineBadge at={e.deadline} />
+      <DeadlineBadge at={e.deadline} from={e.start} />
       <span className="n">{e.title || "(bez tytułu)"}</span>
       <EstSuffix min={e.estimate} />
       <EpicTag id={e.epicId} />
