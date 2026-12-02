@@ -2067,23 +2067,56 @@ button.pill-plus:active {
   right: 3px;
   bottom: 3px;
   z-index: 2;
-  min-width: 30px;
-  height: 20px;
+  min-width: 42px;
+  height: 26px;
   border: 0;
-  border-radius: 10px;
-  padding: 0 7px;
-  background: var(--hover);
+  border-radius: 13px;
+  padding: 0 9px;
+  background: var(--hover-strong);
   color: var(--ink-soft);
-  font-size: 0.8rem;
-  line-height: 20px;
-  letter-spacing: 1px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: 1.5px;
   cursor: pointer;
-  opacity: 0.85;
+  opacity: 0.9;
+  transition: background 0.12s, color 0.12s, transform 0.12s;
+}
+
+/* trochę większe pole kliknięcia w stronę krawędzi komórki (nie zasłania wpisów nad przyciskiem) */
+.m-day-more::after {
+  content: "";
+  position: absolute;
+  inset: -2px -3px -3px -2px;
 }
 
 .m-day-more:hover {
   opacity: 1;
   background: var(--ink-faint);
+  color: var(--ink);
+}
+
+.m-day-more:active {
+  transform: scale(0.93);
+}
+
+@media (max-width: 600px) {
+  .m-day-more {
+    right: 2px;
+    bottom: 2px;
+    min-width: 34px;
+    height: 22px;
+    padding: 0 6px;
+    font-size: 0.82rem;
+    line-height: 22px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-day-more {
+    transition: none;
+  }
 }
 
 .toast {

@@ -3,6 +3,12 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.55.1] – 2026-12-02: większy przycisk przeglądu dnia
+
+- **Większy przycisk „•••” przeglądu dnia** w widoku miesiąca: 42×26 px zamiast 30×20 (na telefonie 34×22),
+  wyraźniejsze kropki i tło, po najechaniu ciemniejszy, a przy kliknięciu lekko się wciska. Pole kliknięcia
+  sięga też trochę dalej w stronę krawędzi komórki, więc łatwiej w nie trafić.
+
 ## [0.55.0] – 2026-12-02: deadline na wpisach i godziny jak w Google
 
 - **Deadline:** w pełnej edycji wpisu jest nowe pole „Deadline” („+ ustaw deadline”, data z kalendarzyka,

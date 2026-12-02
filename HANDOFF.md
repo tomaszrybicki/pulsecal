@@ -116,6 +116,10 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.55.1: bigger day overview button
+- `.m-day-more` (month cell „•••”) 42×26 (phone ≤600px: 34×22), `::after` extends the hit area only towards the
+  cell edges (right/bottom), so it doesn't steal clicks from the bars above it.
+
 ## v0.55.0: deadline badge + Google-style time field
 - `CalEvent.deadline` / `DraftEvent.deadline` = local midnight of the deadline day; Google
   `private.pulseDeadline = "YYYY-MM-DD"` (always sent, "" = none; parsed with `fromIsoDate`). Included in
