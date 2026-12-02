@@ -7586,3 +7586,193 @@ html[data-anim="off"] *::after {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* ── deadline: plakietka z liczbą dni (DeadlineBadge) ── */
+
+.dl-badge {
+  display: inline-block;
+  flex: none;
+  margin-right: 4px;
+  border-radius: 999px;
+  padding: 0 5px;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 0.62rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 1px;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.dl-badge.late {
+  animation: dl-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes dl-pulse {
+  50% {
+    filter: brightness(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-badge.late {
+    animation: none;
+  }
+}
+
+.dx-list .dl-badge {
+  margin: 0 2px 0 0;
+}
+
+.deadline-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deadline-row .date-field,
+.deadline-row input[type="date"] {
+  flex: 1;
+}
+
+.deadline-row .dl-badge {
+  font-size: 0.74rem;
+  padding: 1px 8px;
+}
+
+.deadline-clear {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--field);
+  color: var(--ink-soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+.deadline-add {
+  align-self: flex-start;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: var(--field);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.deadline-add:hover,
+.deadline-clear:hover {
+  color: var(--ink);
+  background: var(--hover-strong);
+}
+
+.dl-scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 6px;
+}
+
+.dl-scale .dl-badge {
+  font-size: 0.72rem;
+  padding: 1px 8px;
+}
+
+/* ── pole godziny jak w Google (TimeField): 24 h, lista co 15 min ── */
+
+.time-field {
+  position: relative;
+  min-width: 0;
+}
+
+.date-time .time-field {
+  flex: none;
+  width: 112px;
+}
+
+/* pole godziny stoi przy prawym brzegu okna — lista otwiera się w lewo */
+.date-time .time-pop {
+  left: auto;
+  right: 0;
+}
+
+.time-input {
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.time-input:focus {
+  outline: 2px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  outline-offset: 0;
+  cursor: text;
+}
+
+.time-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 6;
+  min-width: 100%;
+  max-height: 232px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  padding: 6px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--ink-faint),
+    0 18px 40px rgba(0, 0, 0, 0.2);
+}
+
+.time-pop button {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 7px 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.time-pop button:hover,
+.time-pop button.active {
+  background: var(--hover-strong);
+}
+
+.time-pop button.on {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.time-pop .dur {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.time-pop button.on .dur {
+  color: inherit;
+  opacity: 0.75;
+}

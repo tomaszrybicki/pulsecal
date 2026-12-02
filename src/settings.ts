@@ -7,6 +7,7 @@ import { getTagRules, withDefaultRules, type TagRule } from "./tagRules";
 import type { WorkField } from "./types";
 import { getWorkFields, setWorkFields } from "./work";
 import { getMoveThreshold, setMoveThreshold } from "./moves";
+import { getDeadlineDays, setDeadlineDays } from "./deadline";
 import { getProdHours, getRequireEstimate, getSlotMin, setProdHours, setRequireEstimate, setSlotMin } from "./prefs";
 import { getPaintTags, getTagColors, reloadPaintTags, reloadTagColors } from "./tags";
 import { getDayGroups, setDayGroups, type DayGroup } from "./dayGroups";
@@ -24,6 +25,8 @@ export type AppSettings = {
   paintTags?: string[];
   /** Po ilu przeniesieniach proponować rozbicie wpisu. */
   moveThreshold?: number;
+  /** Deadline: powyżej tylu dni plakietka jest niebieska. */
+  deadlineDays?: number;
   /** Własne pola zadań (definicje). */
   workFields?: WorkField[];
   /** Godziny produktywności (minuty od północy) i długość wpisu z „P”. */
@@ -77,6 +80,7 @@ export function collectSettings(): AppSettings {
     tagColors: getTagColors(),
     paintTags: getPaintTags(),
     moveThreshold: getMoveThreshold(),
+    deadlineDays: getDeadlineDays(),
     rulesV: 2,
     workFields: getWorkFields(),
     prodFrom: getProdHours().from,
@@ -132,6 +136,7 @@ export function applySettings(b: SettingsBackup): void {
   localStorage.setItem(K.paint, JSON.stringify(s.paintTags ?? []));
   reloadPaintTags();
   if (s.moveThreshold) setMoveThreshold(s.moveThreshold);
+  if (s.deadlineDays) setDeadlineDays(s.deadlineDays);
   if (Array.isArray(s.workFields)) setWorkFields(s.workFields);
   if (typeof s.prodFrom === "number" && typeof s.prodTo === "number" && s.prodTo > s.prodFrom) {
     setProdHours({ from: s.prodFrom, to: s.prodTo });

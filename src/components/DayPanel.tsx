@@ -19,6 +19,7 @@ import {
 import type { CalEvent } from "../types";
 import { formatClock, longDateLabel, sameDay } from "../time";
 import { LOW_PRIORITY_TAG, isLowPriority, shownColor, tagColor } from "../tags";
+import { DeadlineBadge } from "./DeadlineBadge";
 
 /** Tagi wyróżnione (pogrubione) w przeglądzie dnia. */
 export const URGENT_TAGS = ["pilne", "ważne"];
@@ -314,6 +315,7 @@ export function DayPanel({
             !
           </span>
         )}
+        <DeadlineBadge at={e.deadline} />
         <span className="dx-title">
           {e.title || "(bez tytułu)"}
           <EstSuffix min={e.estimate} />

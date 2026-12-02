@@ -4,10 +4,15 @@ import { DEFAULT_SLOT_MIN, minutesLabel, type ProdHours } from "../prefs";
 import { ANIM_MODES, type AnimMode } from "../motionPrefs";
 import { ACHIEVEMENTS, CHEER_MODES, getCheerMode, getStats, reached, setCheerMode, type CheerMode } from "../cheers";
 import { SheetFrame } from "./SheetFrame";
+import { TimeField } from "./TimeField";
+import { DEFAULT_DEADLINE_DAYS, deadlineColor, deadlineLabel } from "../deadline";
 
 type Props = {
   moveThreshold: number;
   onMoveThreshold: (n: number) => void;
+  /** Deadline: powyżej tylu dni plakietka jest niebieska. */
+  deadlineDays: number;
+  onDeadlineDays: (n: number) => void;
   hours: ProdHours;
   onHours: (h: ProdHours) => void;
   slotMin: number;
@@ -37,6 +42,8 @@ const clampInt = (v: string, min: number, max: number, fallback: number) =>
 export function PrefsSheet(p: Props) {
   const [moveDraft, setMoveDraft] = useState(String(p.moveThreshold));
   const [slotDraft, setSlotDraft] = useState(String(p.slotMin));
+  const [dlDraft, setDlDraft] = useState(String(p.deadlineDays));
+  const dlDays = clampInt(dlDraft, 1, 60, DEFAULT_DEADLINE_DAYS);
   const [from, setFrom] = useState(toTime(p.hours.from));
   const [to, setTo] = useState(toTime(p.hours.to));
   const f = fromTime(from);
@@ -51,8 +58,8 @@ export function PrefsSheet(p: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [p]);
 
-  const commitHours = () => {
-    if (hoursOk && (f !== p.hours.from || t !== p.hours.to)) p.onHours({ from: f, to: t });
+  const commitHours = (nf: number | null = f, nt: number | null = t) => {
+    if (nf !== null && nt !== null && nt > nf && (nf !== p.hours.from || nt !== p.hours.to)) p.onHours({ from: nf, to: nt });
   };
 
   return (
@@ -62,14 +69,28 @@ export function PrefsSheet(p: Props) {
       <section className="prefs-group">
         <h3>godziny produktywności</h3>
         <div className="field-row">
-          <label className="field">
+          <div className="field">
             Od
-            <input type="time" step={300} value={from} onChange={(e) => setFrom(e.target.value)} onBlur={commitHours} />
-          </label>
-          <label className="field">
+            <TimeField
+              label="Początek godzin produktywności"
+              value={f ?? p.hours.from}
+              onChange={(m) => {
+                setFrom(toTime(m));
+                commitHours(m, t);
+              }}
+            />
+          </div>
+          <div className="field">
             Do
-            <input type="time" step={300} value={to} onChange={(e) => setTo(e.target.value)} onBlur={commitHours} />
-          </label>
+            <TimeField
+              label="Koniec godzin produktywności"
+              value={t ?? p.hours.to}
+              onChange={(m) => {
+                setTo(toTime(m));
+                commitHours(f, m);
+              }}
+            />
+          </div>
         </div>
         {!hoursOk && <p className="hint warn-text">Koniec musi być później niż początek.</p>}
         <label className="field">
@@ -94,6 +115,38 @@ export function PrefsSheet(p: Props) {
           {hoursOk ? `${minutesLabel(f)} a ${minutesLabel(t)}` : "tymi godzinami"}. Wpis z „P” przeniesiony na inny dzień
           (w widoku miesiąca albo „&gt;”) znowu dostaje najbliższą wolną godzinę. Wpis całodniowy dostaje tyle minut,
           ile wyżej; wpis z godziną zachowuje swoją długość.
+        </p>
+      </section>
+
+      <section className="prefs-group">
+        <h3>deadline</h3>
+        <label className="field">
+          Plakietka na wpisie jest niebieska, gdy do deadline'u zostało więcej niż (dni)
+          <input
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={60}
+            value={dlDraft}
+            onChange={(e) => setDlDraft(e.target.value)}
+            onBlur={() => {
+              setDlDraft(String(dlDays));
+              p.onDeadlineDays(dlDays);
+            }}
+          />
+        </label>
+        <div className="dl-scale" aria-hidden>
+          {[dlDays + 3, dlDays + 1, dlDays, Math.round(dlDays * 0.66), Math.round(dlDays * 0.33), 1, 0, -1]
+            .filter((n, i, a) => a.indexOf(n) === i)
+            .map((n) => (
+              <span key={n} className={`dl-badge${n < 0 ? " late" : ""}`} style={{ background: deadlineColor(n, dlDays) }}>
+                {deadlineLabel(n)}
+              </span>
+            ))}
+        </div>
+        <p className="hint">
+          Deadline ustawisz w pełnej edycji wpisu. Na wpisie w kalendarzu widać wtedy, ile dni zostało: powyżej {dlDays}{" "}
+          {dlDays === 1 ? "dnia" : "dni"} niebiesko, im bliżej, tym bardziej czerwono, a po terminie z minusem.
         </p>
       </section>
 

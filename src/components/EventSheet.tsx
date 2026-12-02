@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 import { toggleAllDay } from "../draft";
 import type { DraftEvent } from "../types";
-import { addDays, dayDiff, endOfDay, formatClock, parseLocalInput, toDateInput, toLocalInput } from "../time";
+import { addDays, dayDiff, endOfDay, parseLocalInput, sameDay, startOfDay, toDateInput, toLocalInput } from "../time";
 import { DateField, prefersNativeDate } from "./DateField";
+import { DeadlineBadge } from "./DeadlineBadge";
+import { TimeField, hhmm } from "./TimeField";
 import type { Anchor } from "../hooks/useAnchoredPlacement";
 import { SheetFrame } from "./SheetFrame";
 import { ColorSwatches } from "./ColorSwatches";
@@ -44,6 +46,12 @@ type Props = {
 };
 
 const NATIVE_DATE = prefersNativeDate();
+
+/** Minuty od północy (godzina wpisu). */
+const minOf = (ts: number) => {
+  const d = new Date(ts);
+  return d.getHours() * 60 + d.getMinutes();
+};
 
 export function EventSheet({
   draft,
@@ -201,13 +209,12 @@ export function EventSheet({
                 <DateField
                   label="Data startu"
                   value={draft.start}
-                  onChange={(day) => setTimedStart(`${toDateInput(day)}T${formatClock(new Date(draft.start))}`)}
+                  onChange={(day) => setTimedStart(`${toDateInput(day)}T${hhmm(minOf(draft.start))}`)}
                 />
-                <input
-                  type="time"
-                  aria-label="Godzina startu"
-                  value={formatClock(new Date(draft.start))}
-                  onChange={(e) => e.target.value && setTimedStart(`${toDateInput(draft.start)}T${e.target.value}`)}
+                <TimeField
+                  label="Godzina startu"
+                  value={minOf(draft.start)}
+                  onChange={(m) => setTimedStart(`${toDateInput(draft.start)}T${hhmm(m)}`)}
                 />
               </div>
             </div>
@@ -217,18 +224,57 @@ export function EventSheet({
                 <DateField
                   label="Data końca"
                   value={draft.end}
-                  onChange={(day) => setTimedEnd(`${toDateInput(day)}T${formatClock(new Date(draft.end))}`)}
+                  onChange={(day) => setTimedEnd(`${toDateInput(day)}T${hhmm(minOf(draft.end))}`)}
                 />
-                <input
-                  type="time"
-                  aria-label="Godzina końca"
-                  value={formatClock(new Date(draft.end))}
-                  onChange={(e) => e.target.value && setTimedEnd(`${toDateInput(draft.end)}T${e.target.value}`)}
+                <TimeField
+                  label="Godzina końca"
+                  value={minOf(draft.end)}
+                  from={sameDay(new Date(draft.start), new Date(draft.end)) ? minOf(draft.start) : undefined}
+                  onChange={(m) => setTimedEnd(`${toDateInput(draft.end)}T${hhmm(m)}`)}
                 />
               </div>
             </div>
           </>
         )}
+        <div className="field">
+          Deadline
+          {draft.deadline ? (
+            <div className="deadline-row">
+              {NATIVE_DATE ? (
+                <input
+                  type="date"
+                  aria-label="Deadline"
+                  value={toDateInput(draft.deadline)}
+                  onChange={(e) => {
+                    const t = parseLocalInput(e.target.value);
+                    if (t !== null) onChange({ ...draft, deadline: t });
+                  }}
+                />
+              ) : (
+                <DateField label="Deadline" value={draft.deadline} onChange={(day) => onChange({ ...draft, deadline: day })} />
+              )}
+              <DeadlineBadge at={draft.deadline} />
+              <button
+                type="button"
+                className="deadline-clear"
+                aria-label="Usuń deadline"
+                title="Usuń deadline"
+                onClick={() => onChange({ ...draft, deadline: undefined })}
+              >
+                ×
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="deadline-add"
+              title="Na wpisie w kalendarzu pojawi się liczba dni do deadline'u"
+              onClick={() => onChange({ ...draft, deadline: startOfDay(addDays(new Date(), 7)).getTime() })}
+            >
+              + ustaw deadline
+            </button>
+          )}
+        </div>
         <div className="field">
           Tagi
           <TagInput value={draft.tags} known={knownTags} onChange={(tags) => onChange({ ...draft, tags })} />

@@ -23,6 +23,7 @@ import {
   startOfDay,
   weekdayLabel,
 } from "../time";
+import { DeadlineBadge } from "./DeadlineBadge";
 
 const HOUR_H = 72;
 const SNAP = 15 * MINUTE;
@@ -610,6 +611,7 @@ function CalendarMapImpl({
                   }}
                 >
                   <strong>
+                    <DeadlineBadge at={e.deadline} />
                     <TagDots tags={e.tags} />
                     {e.title || "(bez tytułu)"}
                     <EstSuffix min={e.estimate} />
@@ -679,6 +681,7 @@ function CalendarMapImpl({
                     }}
                   >
                     <strong>
+                      <DeadlineBadge at={e.deadline} />
                       <TagDots tags={e.tags} />
                       {e.title || "(bez tytułu)"}
                       <EstSuffix min={e.estimate} />

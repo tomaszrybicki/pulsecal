@@ -364,6 +364,9 @@ function parseGEvent(g: GEvent): Omit<CalEvent, "id" | "origin" | "pending"> | n
     epicId: g.extendedProperties?.private?.pulseEpic || undefined,
     autoSlot: g.extendedProperties?.private?.pulseAuto === "1" || undefined,
     estimate: Number(g.extendedProperties?.private?.pulseEst) || undefined,
+    deadline: /^\d{4}-\d{2}-\d{2}$/.test(g.extendedProperties?.private?.pulseDeadline ?? "")
+      ? fromIsoDate(g.extendedProperties!.private!.pulseDeadline!).getTime()
+      : undefined,
     updatedAt: g.updated ? new Date(g.updated).getTime() : Date.now(),
     moves: Number(g.extendedProperties?.private?.pulseMoves) || 0,
     nudgedAt: Number(g.extendedProperties?.private?.pulseNudgedAt) || undefined,
@@ -388,6 +391,7 @@ function toGEvent(e: CalEvent): Record<string, unknown> {
         pulseEpic: e.epicId ?? "",
         pulseAuto: e.autoSlot ? "1" : "",
         pulseEst: e.estimate ? String(e.estimate) : "",
+        pulseDeadline: e.deadline ? isoDate(new Date(e.deadline)) : "",
       },
     },
   };

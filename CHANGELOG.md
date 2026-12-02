@@ -3,6 +3,19 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.55.0] – 2026-12-02: deadline na wpisach i godziny jak w Google
+
+- **Deadline:** w pełnej edycji wpisu jest nowe pole „Deadline” („+ ustaw deadline”, data z kalendarzyka,
+  „×” usuwa). Na wpisie w kalendarzu (mapa, miesiąc, przegląd dnia, także wpisy całodniowe) pojawia się wtedy
+  mała plakietka z liczbą dni do deadline'u: „12d”, „2d”, „dziś”, a po terminie z minusem („−1d”, lekko
+  pulsuje). Powyżej 7 dni jest niebieska, im bliżej terminu, tym bardziej czerwona.
+- **Ustawienia → „deadline”:** od ilu dni plakietka jest niebieska (domyślnie 7), z podglądem skali kolorów.
+  Ustawienie jest w kopii ustawień w Google, a deadline wpisu synchronizuje się z Google (ukryte dane wpisu).
+- **Pole godziny jak w Google:** zawsze 24 h, bez AM/PM (niezależnie od języka przeglądarki). Kliknięcie
+  otwiera listę co 15 minut przewiniętą do wybranej godziny; przy godzinie końca lista zaczyna się od startu
+  i pokazuje długość, np. „16:00 (30 min)”, „16:30 (1 godz.)”. Godzinę można też wpisać: „9”, „930”, „9:30”,
+  „21”, a potem Enter. Tak samo w ustawieniach (godziny produktywności). Na iPhonie zostaje systemowe kółko.
+
 ## [0.54.1] – 2026-12-02: przegląd dnia wraca po podpowiedzi przy przenoszeniu
 
 - **Poprawka:** gdy w przeglądzie dnia przeniesiesz wpis po raz N-ty („>”, „>>”) i otworzy się okno

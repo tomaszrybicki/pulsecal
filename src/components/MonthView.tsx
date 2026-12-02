@@ -14,6 +14,7 @@ import { EpicTag } from "./EpicTag";
 import { TagDots } from "./TagDots";
 import type { CalEvent } from "../types";
 import { WEEKDAY_LABELS, addDays, dayDiff, formatClock, isoDate, sameDay, startOfDay } from "../time";
+import { DeadlineBadge } from "./DeadlineBadge";
 
 type Props = {
   now: Date;
@@ -401,6 +402,7 @@ function ChipBody({ e, bar }: { e: CalEvent; bar: boolean }) {
       {!bar && <i className="dot" />}
       <TagDots tags={e.tags} max={3} />
       {!e.allDay && <span className="t">{formatClock(new Date(e.start))}</span>}
+      <DeadlineBadge at={e.deadline} />
       <span className="n">{e.title || "(bez tytułu)"}</span>
       <EstSuffix min={e.estimate} />
       <EpicTag id={e.epicId} />

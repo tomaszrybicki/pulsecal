@@ -116,6 +116,22 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.55.0: deadline badge + Google-style time field
+- `CalEvent.deadline` / `DraftEvent.deadline` = local midnight of the deadline day; Google
+  `private.pulseDeadline = "YYYY-MM-DD"` (always sent, "" = none; parsed with `fromIsoDate`). Included in
+  `draftFromEvent`, `isDirty`, `withDraft`, saveDraft. Editor field in EventSheet (DateField / native date on iOS).
+- `deadline.ts`: threshold `pulsecal:deadline-days` (default 7, settings backup `deadlineDays`), `daysLeft`,
+  `deadlineColor` (blue above the threshold, hue 38 → 0 below, dark red when late), labels. `DeadlineContext`
+  ({days, today}) is provided in App because the calendar views are memoized — context reaches through memo.
+  `DeadlineBadge` sits at the start of the title in CalendarMap (timed + all-day), MonthView `ChipBody`, DayPanel rows.
+- `components/TimeField.tsx`: 24 h combobox (text input + 15-min list, `from` = end field with durations),
+  `parseTime` accepts „9”, „930”, „9:30”, „9.30”, „9h30”. Enter/Esc stop propagation (don't save/close the sheet);
+  `skipBlur` avoids a second commit on blur. Used in EventSheet (desktop branch) and PrefsSheet (productive hours).
+  iOS keeps native `datetime-local`.
+- Dev seed: a few events have `deadline` (12, 2, 5, −1 days).
+- Dev note: a two-step file write once left Vite serving a stale module (ReferenceError for a new import);
+  `touch` the file + reload fixes it.
+
 ## v0.54.1: day overview survives the move prompt
 - `promptMoved` no longer calls `setDayPanel(null)`. The day panel renders only while `!draft`, so it hides
   during the prompt editor (like opening an event from it) and comes back, remounted for the same day, when the

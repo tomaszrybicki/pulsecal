@@ -100,8 +100,8 @@ logowanie Google bez własnego serwera (Google Identity Services).
 - **Tagi:** lista wszystkich tagów z liczbą wpisów, opisana niżej.
 - **Odnośniki na dole:** „kalendarz”, „zadania i epiki” (z liczbą niezrobionych zadań), „projekty”, „ustawienia” i „motyw”
   (auto / jasny / ciemny). Tu będą dochodzić kolejne funkcje.
-- **Ustawienia:** godziny produktywności, długość wpisu z „P”, po ilu przeniesieniach podpowiedzieć pierwszy
-  krok, „Zawsze pełna edycja po kliknięciu wpisu” (tylko to urządzenie) i przycisk „Google Calendar…”.
+- **Ustawienia:** godziny produktywności, długość wpisu z „P”, od ilu dni plakietka deadline'u jest niebieska
+  (z podglądem skali), po ilu przeniesieniach podpowiedzieć pierwszy krok, „Zawsze pełna edycja po kliknięciu wpisu” (tylko to urządzenie) i przycisk „Google Calendar…”.
 - **Animacje** (ustawienia → „animacje”, tylko to urządzenie): „pełne” (sprężyste, z odbiciem), „szybkie”
   (domyślne: te same sprężyny ok. 2,4× szybciej, treść od razu), „minimalne” (jak szybkie, ale przegląd dnia
   otwiera się i zamyka natychmiast) albo „wyłączone” (wszystko natychmiast).
@@ -212,9 +212,16 @@ logowanie Google bez własnego serwera (Google Identity Services).
   - po najechaniu myszą na wpis pojawia się „×” — usuwa od razu, bez pytania; w powiadomieniu jest „Cofnij”;
   - prawy przycisk myszy na wpisie: menu z kolorami, tagami (zapisują się od razu), „Edytuj”, „Usuń” i „OK”
     (zamyka menu).
-- **Pełna edycja:** tytuł, przełącznik „Cały dzień” (wtedy same daty od–do), start i koniec, notatka, kolor.
-  Data wybierana z kalendarzyka z tygodniem od poniedziałku (na iPhonie systemowe kółko), godzina osobno.
+- **Pełna edycja:** tytuł, przełącznik „Cały dzień” (wtedy same daty od–do), start i koniec, deadline, notatka,
+  kolor. Data wybierana z kalendarzyka z tygodniem od poniedziałku (na iPhonie systemowe kółko), godzina osobno.
   Zmiana startu zachowuje długość wpisu.
+- **Pole godziny (jak w Google):** zawsze 24 h, bez AM/PM. Kliknięcie otwiera listę co 15 minut przewiniętą do
+  wybranej godziny; przy końcu lista zaczyna się od startu i pokazuje długość („16:30 (1 godz.)”). Można też
+  wpisać „9”, „930”, „9:30”, „21” i Enter (Esc cofa). Na iPhonie systemowe kółko.
+- **Deadline:** „+ ustaw deadline” w pełnej edycji (domyślnie za tydzień, data z kalendarzyka, „×” usuwa).
+  Na wpisie w mapie, miesiącu i przeglądzie dnia widać wtedy plakietkę z liczbą dni: „12d”, „2d”, „dziś”,
+  po terminie „−1d” (lekko pulsuje). Powyżej progu z ustawień (domyślnie 7 dni) niebieska, poniżej od
+  bursztynowej do czerwonej, po terminie ciemnoczerwona. Synchronizuje się z Google (ukryte dane wpisu).
 - **Zamykanie:**
   - kliknięcie obok albo Esc zapisuje zmiany w istniejącym wpisie;
   - „Anuluj” zamyka bez zapisu.

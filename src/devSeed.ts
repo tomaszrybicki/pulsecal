@@ -36,6 +36,8 @@ type Ev = {
   auto?: boolean;
   /** estymata w minutach */
   est?: number;
+  /** deadline: za tyle dni od dziś */
+  deadline?: number;
 };
 
 export async function hasSeed(): Promise<boolean> {
@@ -148,15 +150,15 @@ export async function seedTestData(): Promise<{ events: number; items: number }>
         return wd !== 0 && wd !== 6;
       })
       .map((d) => ({ title: "Stand-up", day: d, at: "9:30", min: 15, color: C.sky, tags: ["praca"] })),
-    { title: "Przegląd projektu", day: 0, at: "15:00", min: 90, color: C.sky, tags: ["praca"] },
-    { title: "Rozmowa z klientem", day: 0, at: "15:30", min: 45, color: C.lilac, tags: ["praca", "pilne"] },
+    { title: "Przegląd projektu", day: 0, at: "15:00", min: 90, color: C.sky, tags: ["praca"], deadline: 12 },
+    { title: "Rozmowa z klientem", day: 0, at: "15:30", min: 45, color: C.lilac, tags: ["praca", "pilne"], deadline: 2 },
     { title: "Lunch z Anią", day: 0, at: "12:00", min: 60, color: C.peach, tags: ["spotkanie"] },
     { title: "Urodziny mamy", day: 0, color: C.coral, tags: ["rodzina", "ważne"] },
     { title: "Posprzątać piwnicę", day: 0, color: C.butter, moves: 9, notes: "Następne przeniesienie pokaże podpowiedź." },
-    { title: "Dentysta", day: 1, at: "14:30", min: 30, color: C.mint, tags: ["wizyta", "ważne"] },
+    { title: "Dentysta", day: 1, at: "14:30", min: 30, color: C.mint, tags: ["wizyta", "ważne"], deadline: -1 },
     { title: "Odpisać na maile", day: 1, at: "10:00", min: 15, color: C.sky, tags: ["praca"], auto: true },
     { title: "Kino: nowy film Villeneuve'a", day: 2, at: "19:00", min: 150, color: C.lilac, tags: ["rozrywka"] },
-    { title: "Umyć okna", day: 2, color: C.butter, moves: 3, tags: ["low priority"] },
+    { title: "Umyć okna", day: 2, color: C.butter, moves: 3, tags: ["low priority"], deadline: 5 },
     { title: "Odebrać paczkę", day: 2, color: C.peach, tags: ["low priority"], est: 5 },
     { title: "Zakupy spożywcze", day: 2, at: "17:00", min: 45, color: C.mint, tags: ["low priority"] },
     { title: "Telefon do babci", day: 2, at: "20:00", min: 20, color: C.coral, tags: ["rodzina"], est: 5 },
@@ -199,6 +201,7 @@ export async function seedTestData(): Promise<{ events: number; items: number }>
       epicId: e.epic ? ids[e.epic] : undefined,
       autoSlot: e.auto || undefined,
       estimate: e.est,
+      deadline: e.deadline === undefined ? undefined : addDays(today, e.deadline).getTime(),
       origin: "local",
       updatedAt: now,
       deleted: false,

@@ -30,6 +30,8 @@ export interface CalEvent {
   autoSlot?: boolean;
   /** Estymata czasowa w minutach (5 / 30 / 60 / 120 = „2h+”, estimate.ts). W Google: pulseEst. */
   estimate?: number;
+  /** Deadline: północ lokalna dnia (deadline.ts). W Google: pulseDeadline = "YYYY-MM-DD". */
+  deadline?: number;
   origin: EventOrigin;
   updatedAt: number;
   deleted: boolean;
@@ -49,6 +51,8 @@ export interface DraftEvent {
   epicId?: string;
   autoSlot?: boolean;
   estimate?: number;
+  /** Deadline: północ lokalna dnia. */
+  deadline?: number;
   /** „Zaplanuj w kalendarzu” przy zadaniu: nowy wpis zostanie powiązany z tym zadaniem. */
   taskId?: string;
 }

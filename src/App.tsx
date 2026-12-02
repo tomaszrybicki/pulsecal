@@ -37,6 +37,7 @@ import { useNow } from "./hooks/useNow";
 import { useSettingsBackup } from "./hooks/useSettingsBackup";
 import { useTheme } from "./hooks/useTheme";
 import { getMoveThreshold, moveFields, moveStep, setMoveThreshold } from "./moves";
+import { DeadlineContext, getDeadlineDays, setDeadlineDays } from "./deadline";
 import { reconcileLinks, unlinkSeries } from "./links";
 import {
   findFreeSlot,
@@ -174,6 +175,7 @@ export function App() {
   const [rules, setRules] = useState<TagRule[]>(getTagRules);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [moveThreshold, setMoveThresholdState] = useState(getMoveThreshold);
+  const [deadlineDays, setDeadlineDaysState] = useState(getDeadlineDays);
   // wpis przeniesiony po raz N-ty → pełna edycja z kursorem w tytule i podpowiedzią „prosty krok”
   const [stuckId, setStuckId] = useState<string | null>(null);
   // ustawienia (odnośnik „ustawienia” w panelu bocznym)
@@ -382,6 +384,7 @@ export function App() {
     theme.pref,
     tagColorsVer,
     moveThreshold,
+    deadlineDays,
     workFields,
     prodHours,
     slotMin,
@@ -429,6 +432,7 @@ export function App() {
       autoSlot: draft.autoSlot || undefined,
       // „?” (nie wiem) pozwala zapisać przy wymaganej estymacie, ale się nie zapisuje
       estimate: storedEstimate(draft.estimate),
+      deadline: draft.deadline || undefined,
       ...(step ? moveFields(step) : { moves: 0 }),
       tags: applyTagRules(
         draft.title.trim(),
@@ -1217,6 +1221,9 @@ export function App() {
 
   /* ── tagi ── */
 
+  // plakietki deadline'u: próg z ustawień + dzisiejszy dzień (o północy przelicza się sam)
+  const todayMs = startOfDay(now).getTime();
+  const deadlineCtx = useMemo(() => ({ days: deadlineDays, today: todayMs }), [deadlineDays, todayMs]);
   const visibleEvents = useMemo(() => events.filter((e) => isVisible(e.tags, hiddenTags)), [events, hiddenTags]);
   // zapisany wpis otwarty w edycji (licznik przeniesień, „bez podpowiedzi”)
   const draftEvent = draft?.id ? events.find((e) => e.id === draft.id) : undefined;
@@ -1279,6 +1286,7 @@ export function App() {
   };
 
   return (
+    <DeadlineContext.Provider value={deadlineCtx}>
     <EpicContext.Provider value={epicInfo}>
     <EpicOpenContext.Provider value={openEpicFromTag}>
     <div className="app">
@@ -1673,6 +1681,11 @@ export function App() {
               setMoveThreshold(v);
               setMoveThresholdState(v);
             }}
+            deadlineDays={deadlineDays}
+            onDeadlineDays={(v) => {
+              setDeadlineDays(v);
+              setDeadlineDaysState(v);
+            }}
             hours={prodHours}
             onHours={(h) => {
               setProdHours(h);
@@ -1756,6 +1769,7 @@ export function App() {
     </div>
     </EpicOpenContext.Provider>
     </EpicContext.Provider>
+    </DeadlineContext.Provider>
   );
 }
 
