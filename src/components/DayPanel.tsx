@@ -20,6 +20,7 @@ import type { CalEvent } from "../types";
 import { formatClock, longDateLabel, sameDay } from "../time";
 import { LOW_PRIORITY_TAG, isLowPriority, shownColor, tagColor } from "../tags";
 import { DeadlineBadge } from "./DeadlineBadge";
+import { useSlingshot } from "./Slingshot";
 
 /** Tagi wyróżnione (pogrubione) w przeglądzie dnia. */
 export const URGENT_TAGS = ["pilne", "ważne"];
@@ -282,6 +283,8 @@ export function DayPanel({
     takeAway(out);
     onShift(out, days);
   };
+  // „>>”: kliknięcie = za tydzień; przytrzymanie / pociągnięcie = proca z wyborem dnia (Slingshot.tsx)
+  const sling = useSlingshot();
   const remove = (e: CalEvent) => {
     takeAway([e]);
     onDelete(e);
@@ -344,7 +347,13 @@ export function DayPanel({
         <button type="button" className="dx-btn" title="Na następny dzień" aria-label={`${e.title}: na następny dzień`} onClick={() => shift([e], 1)}>
           &gt;
         </button>
-        <button type="button" className="dx-btn" title="Za tydzień" aria-label={`${e.title}: za tydzień`} onClick={() => shift([e], 7)}>
+        <button
+          type="button"
+          className="dx-btn dx-sling"
+          title="Za tydzień · przytrzymaj i pociągnij w górę: wybór dnia (2–7 dni, 2 tygodnie)"
+          aria-label={`${e.title}: za tydzień`}
+          {...sling.bind({ from: e.start, color: shownColor(e), onTap: () => shift([e], 7), onPick: (d) => shift([e], d) })}
+        >
           &gt;&gt;
         </button>
         <button type="button" className="dx-btn dx-del" title="Usuń" aria-label={`Usuń ${e.title}`} onClick={() => remove(e)}>
@@ -356,6 +365,7 @@ export function DayPanel({
 
   return (
     <>
+      {sling.overlay}
       <motion.div
         className="dx-backdrop"
         onClick={onClose}

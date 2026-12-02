@@ -1,0 +1,41 @@
+# Notatki do samouczka
+
+Rzeczy, które warto pokazać w przyszłym samouczku (tutorialu) Pulsecal: ukryte gesty, skróty i funkcje,
+których nie widać na pierwszy rzut oka. Każda nowa taka funkcja dostaje tu wpis, a potem z tej listy
+powstanie samouczek.
+
+Format wpisu: **gdzie** → **co zrobić** → **co się stanie**, w nawiasie wersja, w której funkcja się pojawiła.
+
+## Do pokazania
+
+### Przegląd dnia
+
+- **Proca na „>>”** (v0.56.0): w przeglądzie dnia przytrzymaj „>>” przy wpisie (albo od razu pociągnij kursor
+  w górę) i ciągnij jak gumę od procy. Na półokręgu wyskakują przeniesienia za 2, 3, 4, 5, 6, 7 dni
+  i za 2 tygodnie, a nad każdym dzień tygodnia (np. „wtorek”). Kierunek pociągnięcia wybiera dzień (na dole
+  widać też datę), puszczenie wysyła tam wpis. Puszczenie blisko przycisku albo Esc nic nie zmienia; zwykłe
+  kliknięcie „>>” dalej przenosi o tydzień. Działa też palcem (przytrzymaj i ciągnij).
+- **Kliknij seriami** (v0.47.0): po „>”, „>>” albo „×” następny wpis podjeżdża pod kursor, więc można klikać
+  bez ruszania myszką.
+- **Pierwszeństwo grupy ◎** (v0.50.0): ◎ w nagłówku grupy sprawia, że wpisy pasujące do kilku grup trafiają do niej.
+- **Przycisk „•••”** w komórce widoku miesiąca otwiera przegląd dnia (v0.55.1: większy).
+
+### Wpisy
+
+- **Jedno zdanie** (szukaj, „/”): „dentysta jutro 14:30 1h #wizyta” tworzy wpis z datą, godziną, długością i tagiem.
+- **„!” na początku tytułu** daje tag „ważne” (czerwony „!” w przeglądzie dnia).
+- **Prawy przycisk myszy na wpisie**: menu z kolorami, tagami, „Edytuj”, „Usuń”.
+- **Pole godziny** (v0.55.0): można wpisać „930”, „9”, „21” i Enter; przy godzinie końca lista pokazuje długość.
+- **Deadline** (v0.55.0): plakietka z liczbą dni na wpisie, kolor zależny od progu w ustawieniach.
+- **„wyłącz podpowiedź”** (v0.51.0) przy liczniku ↷: wpis przestaje pytać o „prosty krok” po N przeniesieniach.
+
+### Kalendarz
+
+- **Mały kalendarz**: przeciągnięcie po dniach albo kliknięcie numeru tygodnia pokazuje kilka tygodni naraz.
+- **„P”** na wpisie: najbliższa wolna godzina w godzinach produktywności.
+
+### Projekty
+
+- **Strzałki** (v0.53.0): ↗ na karcie epiku rysuje łamaną strzałkę do grafiki; jej koniec można przeciągnąć.
+- **Rozmiar grafiki** (v0.54.0): okrągły uchwyt w prawym dolnym rogu grafiki; strzałki zostają na miejscach.
+- **Podgląd postępu** (v0.53.0): zamknięcie zadania z epiku w projekcie pokazuje z boku, jak rośnie projekt.

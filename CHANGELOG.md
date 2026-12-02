@@ -3,6 +3,18 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.56.0] – 2026-12-02: proca na „>>” w przeglądzie dnia
+
+- **Proca na „>>”:** w przeglądzie dnia przytrzymaj „>>” przy wpisie (albo od razu pociągnij kursor w górę)
+  i ciągnij jak gumę od procy. Od przycisku do kursora naciąga się guma z kolorową „kieszenią”, a na półokręgu
+  sprężyście, po kolei wyskakują przeniesienia: za 2, 3, 4, 5, 6, 7 dni i za 2 tygodnie. Nad każdym dyskretnie
+  widać dzień tygodnia (np. „wtorek”). Kierunek pociągnięcia wybiera opcję (powiększa się, a na dole widać
+  „za 4 dni → niedziela, 6 gru”); puszczenie „wystrzeliwuje” wpis na ten dzień, z „Cofnij” w powiadomieniu.
+  Puszczenie blisko przycisku albo Esc nic nie zmienia (i nie zamyka przeglądu dnia). Zwykłe kliknięcie „>>”
+  dalej przenosi o tydzień. Działa też palcem (przytrzymaj i ciągnij).
+- **Notatki do samouczka:** nowy plik TUTORIAL-NOTES.md zbiera ukryte gesty i skróty, które warto pokazać
+  w przyszłym samouczku (proca i kilkanaście wcześniejszych). Każda nowa taka funkcja dostanie tam wpis.
+
 ## [0.55.1] – 2026-12-02: większy przycisk przeglądu dnia
 
 - **Większy przycisk „•••” przeglądu dnia** w widoku miesiąca: 42×26 px zamiast 30×20 (na telefonie 34×22),

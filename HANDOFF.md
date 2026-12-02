@@ -116,6 +116,18 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.56.0: slingshot on „>>” + tutorial notes
+- `components/Slingshot.tsx`: `useSlingshot()` = one controller per DayPanel (the row of a moved event unmounts at
+  once, the fire animation must finish), overlay via portal to <body> (the panel has a transform).
+  `sling.bind({from, color, onTap, onPick})` on the „>>” button: pointerdown + 260 ms hold or > 8 px move arms it;
+  options +2…+7, 14 on a semicircle (R 116) above the button (below when there is no room; centre clamped to
+  the viewport); selection = direction from the arc centre (dead zone 34 px). Up with a selection → `onPick` +
+  „fired” animation (320 ms), up without → nothing; the following click is swallowed. Esc (window capture
+  listener) cancels without closing the day panel. State kept in a `live` ref too — fast pointer events can
+  arrive before a re-render. Stagger only on open (`settled`), because `tr()` drops delays in the fast mode.
+- `TUTORIAL-NOTES.md` (Polish): list of hidden gestures/shortcuts for a future tutorial; CLAUDE.md says to add a
+  line for every new one.
+
 ## v0.55.1: bigger day overview button
 - `.m-day-more` (month cell „•••”) 42×26 (phone ≤600px: 34×22), `::after` extends the hit area only towards the
   cell edges (right/bottom), so it doesn't steal clicks from the bars above it.

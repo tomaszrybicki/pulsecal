@@ -2,6 +2,8 @@
 
 Context for Claude Code. Read `HANDOFF.md` next: it has the current status and the next steps.
 `FEATURES.md` (Polish, for the owner) describes what the app does; `CHANGELOG.md` is the version history.
+`TUTORIAL-NOTES.md` (Polish, owner's request): hidden gestures, shortcuts and non-obvious features to show in a
+future tutorial. Whenever you add one, add a line there (where → what to do → what happens, version).
 
 ## What this is
 Pulsecal is a **Google Calendar clone as a PWA** (installed on iOS through Safari → "Add to Home Screen").
@@ -79,6 +81,7 @@ src/
     EventSheet.tsx        full editor (desktop default; right-side panel on wide screens)
     TimeField.tsx         24 h time combobox like Google (15-min list, durations for the end field, typed „930”)
     DeadlineBadge.tsx     days-left pill on events (map, month, day overview)
+    Slingshot.tsx         slingshot on ">>" in the day overview: hold/pull → semicircle of +2…+7 days / 2 weeks
     MovesHint.tsx         "↷ przeniesiony N×" + per-event "wyłącz podpowiedź" toggle (QuickCard, EventSheet)
     Sidebar.tsx           left panel: action buttons, MiniCalendar, tag filter list (docked / drawer)
     MiniCalendar.tsx      mini month with ISO week numbers; drag or week number → WeekSelection

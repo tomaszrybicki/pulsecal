@@ -57,7 +57,11 @@ logowanie Google bez własnego serwera (Google Identity Services).
     kolor tagu/epiku); klik w nazwę zwija/rozwija; „>” przenosi całą grupę na następny dzień,
     „×” usuwa grupę (wpisy zostają). Grupy bez wpisów danego dnia są schowane; usuniesz je w „Grupuj…”
     („twoje grupy”). Kolejność, kolory i zwinięcie zapamiętują się na stałe (też w kopii ustawień w Google). Przy każdym
-    (przyciski po najechaniu): „P”, „>” przenosi na następny dzień, „>>” o tydzień (godzina zostaje). „> wszystkie low priority”
+    (przyciski po najechaniu): „P”, „>” przenosi na następny dzień, „>>” o tydzień (godzina zostaje).
+    **Proca:** przytrzymaj „>>” (albo od razu pociągnij w górę) i ciągnij jak gumę — na półokręgu wyskakują
+    przeniesienia za 2, 3, 4, 5, 6, 7 dni i za 2 tygodnie, nad każdym dzień tygodnia; kierunek wybiera, puszczenie
+    przenosi (na dole widać „za 4 dni → niedziela, 6 gru”), puszczenie przy przycisku albo Esc nic nie zmienia.
+    „> wszystkie low priority”
     przenosi na następny dzień wszystko z tagiem „low priority”. „×” usuwa wpis, prawy przycisk
     myszy otwiera jego menu. Każde przeniesienie i usunięcie można cofnąć przyciskiem „Cofnij” w powiadomieniu.
     Po „>”, „>>” albo „×” lista się nie przesuwa: następny wpis staje dokładnie pod kursorem (okno nie zmniejsza

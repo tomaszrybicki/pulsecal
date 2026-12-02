@@ -168,6 +168,7 @@ public/              ikony aplikacji (PWA)
 | [FEATURES.md](FEATURES.md) | pełny opis funkcji |
 | [CHANGELOG.md](CHANGELOG.md) | historia wersji |
 | [HANDOFF.md](HANDOFF.md) | stan prac i plany (po angielsku) |
+| [TUTORIAL-NOTES.md](TUTORIAL-NOTES.md) | ukryte gesty i skróty do pokazania w przyszłym samouczku |
 | [CLAUDE.md](CLAUDE.md) | konwencje projektu dla Claude Code (po angielsku) |
 
 Każda wersja to jeden commit `vX.Y.Z: …` i tag `vX.Y.Z`; opis zmian jest w [CHANGELOG.md](CHANGELOG.md).
