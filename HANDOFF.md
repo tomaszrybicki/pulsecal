@@ -116,6 +116,11 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.54.1: day overview survives the move prompt
+- `promptMoved` no longer calls `setDayPanel(null)`. The day panel renders only while `!draft`, so it hides
+  during the prompt editor (like opening an event from it) and comes back, remounted for the same day, when the
+  editor closes.
+
 ## v0.54.0: own project image + art resize
 - `ProjectArtKind` gains "custom"; `Project.image` = {id, w, h} → Dexie v6 table `assets` (`ProjectAsset`:
   data URL, w, h, pending, remote 0/1/-1). `imageUpload.ts`: `uploadProjectImage(file)` draws to a canvas,

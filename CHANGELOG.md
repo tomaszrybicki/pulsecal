@@ -3,6 +3,13 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.54.1] – 2026-12-02: przegląd dnia wraca po podpowiedzi przy przenoszeniu
+
+- **Poprawka:** gdy w przeglądzie dnia przeniesiesz wpis po raz N-ty („>”, „>>”) i otworzy się okno
+  z podpowiedzią „Zacznij od prostego kroku”, przegląd dnia nie zamyka się już na stałe. Chowa się na czas
+  edycji, a po zamknięciu okna (zapis, kliknięcie obok albo Esc) wracasz do tego samego dnia i możesz dalej
+  porządkować wpisy.
+
 ## [0.54.0] – 2026-11-26: własna grafika projektu i zmiana rozmiaru
 
 - **Własna grafika projektu:** w przełączniku grafiki jest nowa opcja „🖼️ własna…”, która otwiera wybór pliku

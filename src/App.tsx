@@ -479,7 +479,7 @@ export function App() {
   /** N-te przeniesienie: krótka informacja i pełna edycja z kursorem w tytule („zacznij od prostego kroku”). */
   const promptMoved = (e: CalEvent) => {
     sync.notify(`„${e.title}” — ${e.moves}. przeniesienie`, "warn");
-    setDayPanel(null);
+    // przegląd dnia zostaje (chowa się na czas edycji, jak przy zwykłym otwarciu wpisu) i wraca po zamknięciu okna
     setMenu(null);
     setAnchor(null);
     setEditor("full");
