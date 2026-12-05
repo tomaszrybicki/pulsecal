@@ -116,6 +116,18 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.59.0: drag an entry out of the day overview
+- App `planDrag` has a third mode „move” (`event` instead of `task`): `startMoveDrag(e, x, y)` from DayPanel
+  (`onDragOut`). Same window listeners / `planTargetAt` as task planning; drop → `dropEventAt(e, day, minutes)`:
+  month day / all-day band / mini calendar keeps the time of day (all-day keeps its span), a map hour slot sets the
+  time (all-day → 1 h timed). Goes through `moveEvent(e, start, end, allDay?)` (moves counter, „P”, nudge) + toast
+  with „Cofnij”.
+- DayPanel rows: pointer handlers on `.dx-open` (mouse: > 6 px move, touch: 380 ms hold; `dragged` swallows the
+  click). While `body.plan-dragging` the `.day-expand` and `.dx-backdrop` are invisible and click-through, so the
+  calendar under them is the drop target; the panel stays mounted and comes back after the drop.
+- Mini calendar day buttons now carry `data-day`, so they are drop targets for every plan drag (task, epic, event).
+- Touch on iPhone not tested (a scroll container may cancel the pointer after the hold).
+
 ## v0.58.0: quick assign (epics + tags) in the day overview
 - `components/QuickAssign.tsx`, shown by DayPanel instead of the list + grouper while `assigning`
   (button `.dx-assign` in the grouper row, count = rows without epic or without tags). Panel height in this mode:

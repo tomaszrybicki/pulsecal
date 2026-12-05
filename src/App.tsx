@@ -75,6 +75,8 @@ import { ancestorIds, SLEEPY_DAYS, remainingEstimate, subtreeIds, buildTree, epi
 import {
   MINUTE,
   atMinutes,
+  dayDiff,
+  endOfDay,
   formatClock,
   fromIsoDate,
   isoDate,
@@ -591,11 +593,11 @@ export function App() {
    * Przeniesienie wpisu (przeciągnięcie w mapie i w miesiącu). Wpis z „P” przeniesiony na inny dzień dostaje
    * najbliższą wolną godzinę w nowym dniu — także gdy upuszczono go na konkretną godzinę.
    */
-  const moveEvent = async (e: CalEvent, start: number, end: number) => {
+  const moveEvent = async (e: CalEvent, start: number, end: number, allDay?: boolean) => {
     const current = await db.events.get(e.id);
     if (!current) return;
     const step = moveStep(current, start);
-    let next = { ...current, start, end, ...moveFields(step) };
+    let next = { ...current, start, end, ...(allDay === undefined ? {} : { allDay }), ...moveFields(step) };
     if (current.autoSlot && !sameDay(new Date(current.start), new Date(start))) {
       const slot = await slotOn(new Date(start), current);
       if (slot) next = { ...next, allDay: false, start: slot.start, end: slot.end };
@@ -821,13 +823,15 @@ export function App() {
 
   /* ── przytrzymanie „zaplanuj”: zadanie przeciągane na dzień w kalendarzu ── */
 
-  // mode „plan” = zadanie → nowy wpis; „show” = przypięty epik → baner epiku na kalendarzu (showOn)
+  // mode „plan” = zadanie → nowy wpis; „show” = przypięty epik → baner epiku na kalendarzu (showOn);
+  // „move” = wpis przeciągnięty z przeglądu dnia → nowy dzień / godzina
   const [planDrag, setPlanDrag] = useState<{
-    task: WorkItem;
+    task: WorkItem | null;
+    event?: CalEvent;
     x: number;
     y: number;
     label: string;
-    mode: "plan" | "show";
+    mode: "plan" | "show" | "move";
   } | null>(null);
   const planDragRef = useRef(planDrag);
   planDragRef.current = planDrag;
@@ -838,6 +842,54 @@ export function App() {
     if (view === "tasks") setView(lastCalView.current);
     if (mode === "show") closeDrawer();
     setPlanDrag({ task, x, y, label: "", mode });
+  };
+
+  /** Wpis z przeglądu dnia → przeciąganie na dowolny dzień (miesiąc) albo godzinę (mapa). */
+  const startMoveDrag = (e: CalEvent, x: number, y: number) => {
+    planDragFrom.current = view;
+    setPlanDrag({ task: null, event: e, x, y, label: "", mode: "move" });
+  };
+
+  /**
+   * Wpis upuszczony na kalendarz. Dzień w miesiącu / pasmo całodniowe: wpis z godziną zachowuje godzinę,
+   * całodniowy swoją długość w dniach. Godzina w mapie: start o tej godzinie (całodniowy staje się godzinnym).
+   */
+  const dropEventAt = async (e: CalEvent, day: Date, minutes: number | null) => {
+    const before = await db.events.get(e.id);
+    if (!before) return;
+    const dur = before.end - before.start;
+    let start: number;
+    let end: number;
+    let allDay: boolean | undefined;
+    if (minutes === null) {
+      if (before.allDay) {
+        start = startOfDay(day).getTime();
+        end = endOfDay(addDays(day, dayDiff(new Date(before.start), new Date(before.end)))).getTime();
+      } else {
+        const s = new Date(before.start);
+        start = atMinutes(day, s.getHours() * 60 + s.getMinutes()).getTime();
+        end = start + dur;
+      }
+    } else {
+      start = atMinutes(day, minutes).getTime();
+      if (before.allDay) {
+        allDay = false;
+        end = start + 60 * MINUTE;
+      } else {
+        end = start + dur;
+      }
+    }
+    if (start === before.start && end === before.end && allDay === undefined) return;
+    await moveEvent(before, start, end, allDay);
+    const when = allDay === false || !before.allDay ? `, ${formatClock(new Date(start))}` : "";
+    sync.notify(`„${before.title || "(bez tytułu)"}” → ${longDateLabel(day)}${when}`, "ok", {
+      label: "Cofnij",
+      run: () =>
+        void (async () => {
+          await saveLocal(before);
+          sync.requestSync();
+        })(),
+    });
   };
 
   /** Przypięty epik z panelu bocznego albo jego baner w kalendarzu → przeciąganie na dzień. */
@@ -856,7 +908,7 @@ export function App() {
     });
   };
 
-  /** Dzień pod punktem: kolumna godzin w mapie (z godziną, co 15 min) albo dzień w miesiącu / pasmo całodniowe. */
+  /** Dzień pod punktem: kolumna godzin w mapie (z godziną, co 15 min) albo dzień w miesiącu / pasmo całodniowe / mały kalendarz. */
   const planTargetAt = (x: number, y: number): { el: HTMLElement; day: Date; minutes: number | null } | null => {
     for (const node of document.elementsFromPoint(x, y)) {
       const el = node as HTMLElement;
@@ -890,19 +942,28 @@ export function App() {
       raf = requestAnimationFrame(() => {
         const t = planTargetAt(x, y);
         mark(t?.el ?? null);
-        const show = planDragRef.current?.mode === "show";
-        const label = t
-          ? `${longDateLabel(t.day)}${t.minutes === null || show ? (show ? "" : " · cały dzień") : `, ${formatClock(atMinutes(t.day, t.minutes))}`}`
-          : "";
+        const cur = planDragRef.current;
+        const show = cur?.mode === "show";
+        const moving = cur?.mode === "move" ? cur.event : undefined;
+        const label = !t
+          ? ""
+          : moving && t.minutes === null
+            ? `${longDateLabel(t.day)}${moving.allDay ? " · cały dzień" : `, ${formatClock(new Date(moving.start))}`}`
+            : `${longDateLabel(t.day)}${t.minutes === null || show ? (show ? "" : " · cały dzień") : `, ${formatClock(atMinutes(t.day, t.minutes))}`}`;
         setPlanDrag((p) => p && { ...p, x, y, label });
       });
     };
     const finish = (e: PointerEvent | null) => {
       const task = planDragRef.current?.task;
+      const moving = planDragRef.current?.event;
       const mode = planDragRef.current?.mode;
       const t = e ? planTargetAt(e.clientX, e.clientY) : null;
       mark(null);
       setPlanDrag(null);
+      if (mode === "move") {
+        if (moving && t) void dropEventAt(moving, t.day, t.minutes);
+        return;
+      }
       if (!task) return;
       if (!t) {
         // upuszczone obok kalendarza — wracamy tam, skąd zaczęło się przeciąganie
@@ -1542,8 +1603,8 @@ export function App() {
       {planDrag && (
         <div className="plan-ghost" style={{ transform: `translate(${planDrag.x + 14}px, ${planDrag.y + 12}px)` }} aria-hidden>
           <b>
-            {planDrag.mode === "show" ? "◆ " : "◷ "}
-            {planDrag.task.title || "(bez nazwy)"}
+            {planDrag.mode === "show" ? "◆ " : planDrag.mode === "move" ? "↷ " : "◷ "}
+            {(planDrag.mode === "move" ? planDrag.event?.title : planDrag.task?.title) || "(bez nazwy)"}
           </b>
           <span>{planDrag.label || "upuść na dzień w kalendarzu · Esc anuluje"}</span>
         </div>
@@ -1615,6 +1676,7 @@ export function App() {
             knownTags={knownTags}
             onPatch={(id, p) => void patchEvent(id, p)}
             onCreateEpic={createEpicNamed}
+            onDragOut={startMoveDrag}
           />
         )}
       </AnimatePresence>

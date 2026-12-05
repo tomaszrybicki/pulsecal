@@ -5684,6 +5684,14 @@ body.plan-dragging .sheet-backdrop {
   pointer-events: none;
 }
 
+/* przegląd dnia też: wpis przeciągany z niego ląduje na kalendarzu pod spodem; po upuszczeniu przegląd wraca */
+body.plan-dragging .day-expand,
+body.plan-dragging .dx-backdrop {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.14s;
+}
+
 .plan-ghost {
   position: fixed;
   left: 0;
@@ -5724,7 +5732,8 @@ body.plan-dragging .sheet-backdrop {
 /* dzień pod kursorem */
 .m-day.plan-over,
 .allday.plan-over,
-.hours.plan-over {
+.hours.plan-over,
+.mini-day.plan-over {
   box-shadow: inset 0 0 0 2px #ff6b4a;
   background-color: color-mix(in srgb, #ff6b4a 10%, transparent);
 }

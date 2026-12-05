@@ -3,6 +3,7 @@ import {
   WEEKDAY_LABELS,
   addDays,
   addMonths,
+  isoDate,
   isoWeek,
   longDateLabel,
   monthGrid,
@@ -158,7 +159,8 @@ export function MiniCalendar({ today, focus, selection, onPickDay, onPickWeeks }
                 .filter(Boolean)
                 .join(" ");
               return (
-                <button key={i} type="button" className={cls} data-i={i} aria-label={longDateLabel(d)}>
+                // data-day: cel upuszczenia przy przeciąganiu wpisu / zadania na kalendarz (App planTargetAt)
+                <button key={i} type="button" className={cls} data-i={i} data-day={isoDate(d)} aria-label={longDateLabel(d)}>
                   {d.getDate()}
                 </button>
               );

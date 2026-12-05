@@ -76,6 +76,8 @@ type Props = {
   /** Szybkie przypisywanie: zmiana epiku / tagów / nazwy wpisu od razu. */
   onPatch: (id: string, patch: Partial<CalEvent>) => void;
   onCreateEpic: (name: string) => string;
+  /** Przeciągnięcie wpisu z przeglądu na kalendarz (App prowadzi dalej i przenosi wpis po upuszczeniu). */
+  onDragOut?: (e: CalEvent, x: number, y: number) => void;
 };
 
 const HEAD_H = 58;
@@ -142,6 +144,7 @@ export function DayPanel({
   knownTags,
   onPatch,
   onCreateEpic,
+  onDragOut,
 }: Props) {
   const reduce = useReducedMotion();
   const epics = useContext(EpicContext);
@@ -300,6 +303,54 @@ export function DayPanel({
   };
   // „>>”: kliknięcie = za tydzień; przytrzymanie / pociągnięcie = proca z wyborem dnia (Slingshot.tsx)
   const sling = useSlingshot();
+
+  // przeciąganie wpisu na kalendarz: mysz — ruch o kilka px z wciśniętym przyciskiem, dotyk — przytrzymanie;
+  // dalej prowadzi App (przegląd chowa się na czas przeciągania, wpis ląduje tam, gdzie go puścisz)
+  const press = useRef<{ e: CalEvent; x: number; y: number; mouse: boolean; timer: number | null } | null>(null);
+  const dragged = useRef(false);
+  const stopPress = () => {
+    if (press.current?.timer) window.clearTimeout(press.current.timer);
+    press.current = null;
+  };
+  const beginDrag = (x: number, y: number) => {
+    const p = press.current;
+    stopPress();
+    if (!p || !onDragOut) return;
+    dragged.current = true;
+    onDragOut(p.e, x, y);
+  };
+  const dragProps = (e: CalEvent) =>
+    onDragOut
+      ? {
+          onPointerDown: (ev: RPointerEvent) => {
+            dragged.current = false;
+            if (ev.button !== 0) return;
+            const mouse = ev.pointerType === "mouse";
+            const { clientX, clientY } = ev;
+            press.current = {
+              e,
+              x: clientX,
+              y: clientY,
+              mouse,
+              timer: mouse ? null : window.setTimeout(() => beginDrag(clientX, clientY), 380),
+            };
+          },
+          onPointerMove: (ev: RPointerEvent) => {
+            const p = press.current;
+            if (!p) return;
+            const dist = Math.hypot(ev.clientX - p.x, ev.clientY - p.y);
+            if (p.mouse && dist > 6) beginDrag(ev.clientX, ev.clientY);
+            else if (!p.mouse && dist > 8) stopPress();
+          },
+          onPointerUp: stopPress,
+          onPointerCancel: stopPress,
+          onPointerLeave: (ev: RPointerEvent) => {
+            const p = press.current;
+            if (p?.mouse && ev.buttons === 1) beginDrag(ev.clientX, ev.clientY);
+            else if (p?.mouse) stopPress();
+          },
+        }
+      : {};
   const remove = (e: CalEvent) => {
     takeAway([e]);
     onDelete(e);
@@ -325,7 +376,19 @@ export function DayPanel({
           : undefined
       }
     >
-      <button type="button" className="dx-open" onClick={() => onOpen(e)}>
+      <button
+        type="button"
+        className="dx-open"
+        title={onDragOut ? "Kliknij, żeby edytować · przeciągnij na dowolny dzień w kalendarzu" : undefined}
+        {...dragProps(e)}
+        onClick={() => {
+          if (dragged.current) {
+            dragged.current = false;
+            return;
+          }
+          onOpen(e);
+        }}
+      >
         <span className="dx-dot" style={{ background: shownColor(e) }} aria-hidden />
         <span className="dx-time">{when(e)}</span>
         {isUrgent(e) && (

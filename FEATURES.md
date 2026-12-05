@@ -47,6 +47,10 @@ logowanie Google bez własnego serwera (Google Identity Services).
     linia (godzina, nazwa, epik, tagi; „ważne” i „pilne” mają czerwone „!” przed nazwą); wpisy z godziną po
     kolei w czasie, potem całodniowe. W nagłówku liczba
     wpisów osobno dla „low priority” (np. „1 wpis + 10 low priority”).
+  - **Przeciąganie z przeglądu dnia:** wiersz wpisu można przeciągnąć (mysz: wciśnij i przesuń; palec: przytrzymaj)
+    na dowolny dzień w kalendarzu albo w małym kalendarzu w panelu bocznym. Przegląd znika na czas przeciągania,
+    dzień pod kursorem się podświetla, przy kursorze widać datę i godzinę. Godzina zostaje (całodniowy zachowuje
+    długość); po puszczeniu przegląd wraca, w powiadomieniu „Cofnij”. Esc albo puszczenie obok nic nie zmienia.
   - **Szybkie przypisywanie („⚡ przypisz”, obok „Grupuj…”):** po kolei wpisy dnia bez epiku albo bez tagu
     (przełącznik „tylko wpisy bez tagu lub bez epiku”, domyślnie włączony; wyłączony = wszystkie wpisy). Nazwa
     wpisu to pole tekstowe (Enter zapisuje), z lewej epiki, z prawej tagi — kliknięcie zapisuje od razu, ponowne

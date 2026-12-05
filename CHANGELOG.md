@@ -3,6 +3,17 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.59.0] – 2026-12-05: przeciąganie wpisu z przeglądu dnia na kalendarz
+
+- **Przeciągnij wpis z przeglądu dnia na dowolny dzień:** chwyć wiersz (myszą: wciśnij i przesuń; palcem:
+  przytrzymaj chwilę) i przeciągnij. Przegląd dnia na ten czas znika, więc widać cały kalendarz; dzień pod
+  kursorem się podświetla, a przy kursorze widać, dokąd trafi wpis („cz, 10 grudnia, 15:30”). Po puszczeniu
+  wpis jest w nowym dniu (godzina zostaje, wpis całodniowy zachowuje swoją długość), przegląd dnia wraca,
+  a w powiadomieniu jest „Cofnij”. Puszczenie obok kalendarza albo Esc nic nie zmienia.
+- **Także na mały kalendarz w panelu bocznym:** można upuścić wpis na dowolny dzień w małym kalendarzu, np. na
+  początek następnego miesiąca. To samo działa przy przeciąganiu zadań i epików na kalendarz.
+- Kliknięcie wiersza dalej otwiera edycję wpisu.
+
 ## [0.58.0] – 2026-12-05: szybkie przypisywanie epików i tagów w przeglądzie dnia
 
 - **„⚡ przypisz” w przeglądzie dnia** (obok pola „Grupuj…”, w nawiasie liczba wpisów do uzupełnienia):
