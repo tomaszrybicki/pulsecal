@@ -21,6 +21,7 @@ import { formatClock, longDateLabel, sameDay } from "../time";
 import { LOW_PRIORITY_TAG, isLowPriority, shownColor, tagColor } from "../tags";
 import { DeadlineBadge } from "./DeadlineBadge";
 import { useSlingshot } from "./Slingshot";
+import { QuickAssign } from "./QuickAssign";
 
 /** Tagi wyróżnione (pogrubione) w przeglądzie dnia. */
 export const URGENT_TAGS = ["pilne", "ważne"];
@@ -72,6 +73,9 @@ type Props = {
   onGroups: (next: DayGroup[]) => void;
   /** Znane tagi (podpowiedzi w „Grupuj…”). */
   knownTags: string[];
+  /** Szybkie przypisywanie: zmiana epiku / tagów / nazwy wpisu od razu. */
+  onPatch: (id: string, patch: Partial<CalEvent>) => void;
+  onCreateEpic: (name: string) => string;
 };
 
 const HEAD_H = 58;
@@ -86,6 +90,8 @@ const PICK_H = 78;
 const QUICK_COLOR = "#2f7d5b";
 /** Rząd kolorów pod nagłówkiem grupy. */
 const PAINT_H = 38;
+/** Tryb szybkiego przypisywania (karta wpisu + epiki + tagi). */
+const ASSIGN_H = 560;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi));
 
@@ -134,6 +140,8 @@ export function DayPanel({
   groups,
   onGroups,
   knownTags,
+  onPatch,
+  onCreateEpic,
 }: Props) {
   const reduce = useReducedMotion();
   const epics = useContext(EpicContext);
@@ -154,6 +162,9 @@ export function DayPanel({
   // „> cały dzień”: wpisy zaczynające się tego dnia (kilkudniowe zaczęte wcześniej zostają, gdzie są)
   const dayAll = list.filter((e) => sameDay(new Date(e.start), day));
   const main = list.length - low.length;
+  // „⚡ przypisz”: po kolei wpisy bez epiku albo bez tagu (QuickAssign)
+  const [assigning, setAssigning] = useState(false);
+  const unassigned = list.filter((e) => !e.epicId || !(e.tags?.length)).length;
   const count = !list.length
     ? "brak wpisów"
     : !low.length
@@ -224,7 +235,7 @@ export function DayPanel({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape" && !e.defaultPrevented) onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -244,7 +255,9 @@ export function DayPanel({
   const vh = window.innerHeight;
   const box = area ?? { x: 0, y: 0, w: vw, h: vh };
   const width = Math.min(820, vw - 24, Math.max(box.w - 32, 320));
-  const natural = Math.min(
+  const natural = assigning
+    ? Math.min(ASSIGN_H, vh * 0.86, vh - 24)
+    : Math.min(
     HEAD_H +
       PAD +
       Math.max(1, rowsShown) * (ROW_H + 1) +
@@ -422,6 +435,17 @@ export function DayPanel({
               ×
             </button>
           </header>
+          {assigning ? (
+            <QuickAssign
+              events={list}
+              knownTags={knownTags}
+              epics={epics}
+              onPatch={onPatch}
+              onCreateEpic={onCreateEpic}
+              onExit={() => setAssigning(false)}
+            />
+          ) : (
+          <>
           <motion.div ref={bodyRef} className="dx-body" layoutScroll>
             {plain ? (
               <ul className="dx-list" style={contentStyle}>
@@ -467,7 +491,11 @@ export function DayPanel({
             onOpen={setPicking}
             onAdd={addGroup}
             onRemove={removeGroup}
+            unassigned={unassigned}
+            onAssign={() => setAssigning(true)}
           />
+          </>
+          )}
         </motion.div>
       </motion.div>
     </>
@@ -651,6 +679,8 @@ function Grouper({
   onOpen,
   onAdd,
   onRemove,
+  unassigned,
+  onAssign,
 }: {
   groups: DayGroup[];
   knownTags: string[];
@@ -659,6 +689,9 @@ function Grouper({
   onOpen: (v: boolean) => void;
   onAdd: (g: DayGroup) => void;
   onRemove: (id: string) => void;
+  /** Wpisy bez epiku albo bez tagu. */
+  unassigned: number;
+  onAssign: () => void;
 }) {
   const [text, setText] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -695,6 +728,7 @@ function Grouper({
 
   return (
     <div className={`dx-grouper${open ? " open" : ""}`}>
+      <div className="dx-grouper-row">
       <input
         ref={input}
         className="dx-ginput"
@@ -717,6 +751,15 @@ function Grouper({
           }
         }}
       />
+      <button
+        type="button"
+        className="dx-assign"
+        onClick={onAssign}
+        title="Szybkie przypisywanie: po kolei wpisy bez epiku albo tagu — epiki z lewej, tagi z prawej, jedno kliknięcie"
+      >
+        ⚡ przypisz{unassigned ? ` (${unassigned})` : ""}
+      </button>
+      </div>
       {open && (
         <div className="dx-picks">
           {matches.map((c) => (

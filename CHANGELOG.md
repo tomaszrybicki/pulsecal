@@ -3,6 +3,22 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.58.0] – 2026-12-05: szybkie przypisywanie epików i tagów w przeglądzie dnia
+
+- **„⚡ przypisz” w przeglądzie dnia** (obok pola „Grupuj…”, w nawiasie liczba wpisów do uzupełnienia):
+  tryb, w którym po kolei przechodzisz przez wpisy tego dnia bez epiku albo bez tagu. Na górze nazwa wpisu
+  jako zwykłe pole tekstowe (kliknij i pisz, Enter zapisuje — bez otwierania edycji), z lewej epiki,
+  z prawej tagi. Kliknięcie zapisuje od razu; ponowne kliknięcie zdejmuje. Ostatnio używane epiki i tagi
+  są na początku, a pole „szukaj albo nowy…” w każdej kolumnie filtruje listę, a Enter wybiera albo tworzy
+  nowy epik / tag.
+- **Od razu następny:** gdy wpis ma już epik i tag, po ułamku sekundy pokazuje się następny (przełącznik
+  „od razu następny, gdy wpis ma epik i tag”, domyślnie włączony). „dalej ›” i „‹” przechodzą ręcznie,
+  pasek u góry pokazuje postęp, a na końcu „✓ Przejrzane”.
+- **„tylko wpisy bez tagu lub bez epiku”** (domyślnie zaznaczone): po odznaczeniu przechodzisz przez wszystkie
+  wpisy dnia, np. żeby coś poprawić.
+- **Klawiatura:** 1–9 wybiera epik, Shift+1–9 tag (numery widać na przyciskach), Enter / → dalej, ← wstecz,
+  Esc kończy przypisywanie (przegląd dnia zostaje otwarty). Ustawienia przełączników zapamiętują się.
+
 ## [0.57.0] – 2026-12-05: cały dzień na następny dzień
 
 - **„> cały dzień” w przeglądzie dnia:** dyskretny przycisk w nagłówku, obok „> wszystkie low priority”,

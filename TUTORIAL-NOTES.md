@@ -19,6 +19,9 @@ Format wpisu: **gdzie** → **co zrobić** → **co się stanie**, w nawiasie we
   bez ruszania myszką.
 - **Pierwszeństwo grupy ◎** (v0.50.0): ◎ w nagłówku grupy sprawia, że wpisy pasujące do kilku grup trafiają do niej.
 - **Przycisk „•••”** w komórce widoku miesiąca otwiera przegląd dnia (v0.55.1: większy).
+- **„⚡ przypisz”** (v0.58.0): przy polu „Grupuj…” na dole przeglądu dnia — przelatujesz po wpisach bez epiku
+  albo tagu; klik epiku z lewej i tagu z prawej (albo klawisze 1–9 i Shift+1–9) i od razu kolejny wpis.
+  Nazwę zmienisz w polu u góry. Esc kończy.
 - **„> cały dzień”** (v0.57.0): w nagłówku przeglądu dnia, obok „> wszystkie low priority” — jednym kliknięciem
   cały dzień jedzie na jutro; „Cofnij” w powiadomieniu wraca wszystko naraz.
 

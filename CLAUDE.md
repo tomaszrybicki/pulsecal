@@ -81,6 +81,7 @@ src/
     EventSheet.tsx        full editor (desktop default; right-side panel on wide screens)
     TimeField.tsx         24 h time combobox like Google (15-min list, durations for the end field, typed „930”)
     DeadlineBadge.tsx     days-left pill on events (map, month, day overview)
+    QuickAssign.tsx       day overview „⚡ przypisz”: one entry at a time, epics left / tags right, keys 1–9 / ⇧1–9
     Slingshot.tsx         slingshot on ">>" in the day overview: hold/pull → semicircle of +2…+7 days / 2 weeks
     MovesHint.tsx         "↷ przeniesiony N×" + per-event "wyłącz podpowiedź" toggle (QuickCard, EventSheet)
     Sidebar.tsx           left panel: action buttons, MiniCalendar, tag filter list (docked / drawer)

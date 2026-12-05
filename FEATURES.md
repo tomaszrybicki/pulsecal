@@ -47,6 +47,12 @@ logowanie Google bez własnego serwera (Google Identity Services).
     linia (godzina, nazwa, epik, tagi; „ważne” i „pilne” mają czerwone „!” przed nazwą); wpisy z godziną po
     kolei w czasie, potem całodniowe. W nagłówku liczba
     wpisów osobno dla „low priority” (np. „1 wpis + 10 low priority”).
+  - **Szybkie przypisywanie („⚡ przypisz”, obok „Grupuj…”):** po kolei wpisy dnia bez epiku albo bez tagu
+    (przełącznik „tylko wpisy bez tagu lub bez epiku”, domyślnie włączony; wyłączony = wszystkie wpisy). Nazwa
+    wpisu to pole tekstowe (Enter zapisuje), z lewej epiki, z prawej tagi — kliknięcie zapisuje od razu, ponowne
+    zdejmuje; ostatnio używane są pierwsze, „szukaj albo nowy…” filtruje, Enter wybiera albo tworzy nowy.
+    Gdy wpis ma epik i tag, od razu pokazuje się następny (przełącznik, domyślnie włączony). Klawiatura: 1–9
+    epik, Shift+1–9 tag, Enter / → dalej, ← wstecz, Esc koniec (przegląd zostaje).
   - **Grupy w przeglądzie dnia:** wpisy są w bańkach. Domyślnie „na szybko” (estymata 5 min, zielona) i
     „pozostałe”. Pole „Grupuj…” na dole: wybierz albo wpisz dowolny tag lub epik (albo „5 min”) → powstaje nowa
     bańka w kolorze tagu/epiku. Grupa epiku obejmuje też wpisy z jego pod-epików (np. „Zdrowie” zbiera też

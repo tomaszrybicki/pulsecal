@@ -1613,6 +1613,8 @@ export function App() {
             groups={dayGroups}
             onGroups={changeDayGroups}
             knownTags={knownTags}
+            onPatch={(id, p) => void patchEvent(id, p)}
+            onCreateEpic={createEpicNamed}
           />
         )}
       </AnimatePresence>

@@ -116,6 +116,18 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.58.0: quick assign (epics + tags) in the day overview
+- `components/QuickAssign.tsx`, shown by DayPanel instead of the list + grouper while `assigning`
+  (button `.dx-assign` in the grouper row, count = rows without epic or without tags). Panel height in this mode:
+  `ASSIGN_H` 560. Props from App: `onPatch` (= `patchEvent`) and `onCreateEpic`.
+- Queue = ids snapshot when the mode opens / the filter changes (assigning doesn't pull the row from under you);
+  a row that disappears (moved, deleted, hidden by the tag filter) is skipped. Local overlay (`local`) shows the
+  change at once; every click patches immediately. Auto-advance (170 ms) when the event has an epic AND a tag
+  after a click. Prefs `pulsecal:assign-auto`, `pulsecal:assign-missing`, MRU `pulsecal:assign-recent`
+  (epics / tags picked here come first). Keys in a window capture listener: Digit1–9 (e.code, Shift = tags),
+  Enter / → next, ← back, Esc exits the mode (stopPropagation, so the day panel stays).
+- Card transition: AnimatePresence `popLayout` (`.qa` is position: relative), exit 0.12 s.
+
 ## v0.57.0: move the whole day
 - DayPanel header: `.dx-day-all` „> cały dzień” (ghost button before `.dx-all`) → `shift(dayAll, 1)`, where
   `dayAll` = rows whose start is on the panel's day (multi-day events started earlier stay). Undo = the usual
