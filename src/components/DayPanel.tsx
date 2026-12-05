@@ -116,7 +116,7 @@ function autoInfo(g: DayGroup, epics: ReadonlyMap<string, EpicInfo>): GroupInfo 
 /**
  * Rozszerzony dzień: komórka dnia z miesiąca na chwilę „rozsuwa się” na większy obszar (i wraca do niej
  * po zamknięciu) — bez osobnego okienka. Wpisy w jednej linii, z szybkim przekładaniem:
- * „>” na następny dzień, „>>” o tydzień, „> wszystkie low priority”.
+ * „>” na następny dzień, „>>” o tydzień, „> wszystkie low priority”, „> cały dzień” (wszystkie wpisy tego dnia).
  * Grupy („na szybko”, tagi, epiki, „pozostałe”): wpis trafia do pierwszej pasującej od góry; kolejność
  * zmienia się, przeciągając uchwyt ⠿, nowe dodaje pole „Grupuj…”.
  */
@@ -151,6 +151,8 @@ export function DayPanel({
   }, [events]);
   const list = events.filter((e) => gone.get(e.id) !== e.start).sort(dayOrder);
   const low = list.filter(isLowPriority);
+  // „> cały dzień”: wpisy zaczynające się tego dnia (kilkudniowe zaczęte wcześniej zostają, gdzie są)
+  const dayAll = list.filter((e) => sameDay(new Date(e.start), day));
   const main = list.length - low.length;
   const count = !list.length
     ? "brak wpisów"
@@ -396,6 +398,16 @@ export function DayPanel({
               <b>{longDateLabel(day)}</b>
               <span className="hint">{count}</span>
             </span>
+            <button
+              type="button"
+              className="dx-day-all"
+              disabled={!dayAll.length}
+              title={`Przenieś na następny dzień wszystkie wpisy z tego dnia (${dayAll.length}); „Cofnij” w powiadomieniu`}
+              aria-label="Przenieś cały dzień na następny dzień"
+              onClick={() => shift(dayAll, 1)}
+            >
+              &gt; cały dzień
+            </button>
             <button
               type="button"
               className="dx-all"

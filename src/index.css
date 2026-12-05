@@ -6083,6 +6083,47 @@ body.plan-dragging .epic-banner {
   font-size: 0.72rem;
 }
 
+/* „> cały dzień”: dyskretny, obok „> wszystkie low priority” */
+.dx-day-all {
+  margin-left: auto;
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.74rem;
+  white-space: nowrap;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.12s, background 0.12s, color 0.12s;
+}
+
+.dx-day-all:hover,
+.dx-day-all:focus-visible {
+  opacity: 1;
+  background: var(--field);
+  color: var(--ink);
+}
+
+.dx-day-all:disabled {
+  opacity: 0.3;
+  cursor: default;
+  background: transparent;
+}
+
+.dx-day-all + .dx-all {
+  margin-left: 0;
+}
+
+@media (max-width: 480px) {
+  .dx-day-all {
+    padding: 6px 6px;
+    font-size: 0.7rem;
+  }
+}
+
 .dx-all {
   margin-left: auto;
   flex: none;

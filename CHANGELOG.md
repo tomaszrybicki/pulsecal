@@ -3,6 +3,13 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.57.0] – 2026-12-05: cały dzień na następny dzień
+
+- **„> cały dzień” w przeglądzie dnia:** dyskretny przycisk w nagłówku, obok „> wszystkie low priority”,
+  przenosi na następny dzień wszystkie wpisy z tego dnia (godziny zostają). Wpisy kilkudniowe, które zaczęły
+  się wcześniej, zostają na miejscu. W powiadomieniu jest „Cofnij”, które przywraca wszystkie naraz.
+  Po najechaniu przycisk pokazuje, ile wpisów przeniesie.
+
 ## [0.56.1] – 2026-12-02: licznik deadline'u od dnia wpisu
 
 - **Licznik dni do deadline'u liczy się od dnia, na który wpis jest zaplanowany**, a nie od dzisiaj. Wpis

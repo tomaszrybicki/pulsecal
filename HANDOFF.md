@@ -116,6 +116,13 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.57.0: move the whole day
+- DayPanel header: `.dx-day-all` „> cały dzień” (ghost button before `.dx-all`) → `shift(dayAll, 1)`, where
+  `dayAll` = rows whose start is on the panel's day (multi-day events started earlier stay). Undo = the usual
+  `shiftEvents` toast.
+- Preview note: the Claude preview pane can come back with empty storage (new pane generation) — the seed and
+  the `pulsecal:dev-autoseed` flag are gone. Check at the start and open `/?seed=1` once.
+
 ## v0.56.1: deadline counter relative to the event's day
 - `DeadlineBadge` now takes `from` (event / draft start) and shows `daysLeft(deadline, from)`; negative = the
   event is scheduled after its deadline. Label for 0 is „0d”. `DeadlineContext.today` is no longer used by the
