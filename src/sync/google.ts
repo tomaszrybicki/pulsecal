@@ -761,11 +761,64 @@ export async function listCalendars(): Promise<CalendarInfo[]> {
     .sort((a, b) => Number(b.primary) - Number(a.primary) || a.summary.localeCompare(b.summary));
 }
 
+/* ───────────────────────── dzień ukrytych kopii ───────────────────────── */
+
+/**
+ * Ukryte kopie (ustawienia, zadania i epiki, projekty, grafiki) to całodniowe wpisy w jednym, odległym dniu.
+ * Dawniej 1–2.01.2000; od v0.60 1–2.01.2099 (aplikacja Google na iPhonie źle znosiła wpisy z 2000 r.).
+ * Odczyt nie zależy od daty (stałe ID / privateExtendedProperty), a stare wpisy przenosi `moveLegacyBackups()`
+ * (przycisk w oknie „Google Calendar”). Każdy zapis kopii i tak ustawia już nową datę.
+ */
+const SETTINGS_DAY = { start: { date: "2099-01-01", dateTime: null }, end: { date: "2099-01-02", dateTime: null } };
+const BACKUP_DAY = { start: { date: "2099-01-02", dateTime: null }, end: { date: "2099-01-03", dateTime: null } };
+const LEGACY_YEAR = "2000-";
+
+export type LegacyMoveResult = { found: number; moved: number; failed: number };
+
+/** Stare ukryte kopie z 2000 r. → 2099 r. Zmienia tylko datę (opis, ID i dane zostają). */
+export async function moveLegacyBackups(onProgress?: (done: number, total: number) => void): Promise<LegacyMoveResult> {
+  if (!readToken()) throw new NeedsAuthError();
+  const lists = await Promise.all(
+    ["item", "project", "asset"].map((t) => listAll({ privateExtendedProperty: `pulseType=${t}`, showDeleted: "false" })),
+  );
+  const todo: { id: string; day: typeof BACKUP_DAY }[] = lists
+    .flat()
+    .filter((g) => g.status !== "cancelled" && (g.start?.date ?? "").startsWith(LEGACY_YEAR))
+    .map((g) => ({ id: g.id, day: BACKUP_DAY }));
+  const s = await api(`${calPath()}/${SETTINGS_EVENT_ID}`);
+  if (s.ok) {
+    const g = (await s.json()) as GEvent;
+    if (g.status !== "cancelled" && (g.start?.date ?? "").startsWith(LEGACY_YEAR)) todo.push({ id: SETTINGS_EVENT_ID, day: SETTINGS_DAY });
+  }
+  let done = 0;
+  let moved = 0;
+  let failed = 0;
+  onProgress?.(0, todo.length);
+  // po kilka naraz — szybciej, a wciąż daleko od limitów Google
+  const queue = [...todo];
+  const worker = async () => {
+    for (let t = queue.shift(); t; t = queue.shift()) {
+      try {
+        const res = await api(`${calPath()}/${encodeURIComponent(t.id)}`, { method: "PATCH", body: JSON.stringify(t.day) });
+        if (res.ok) moved += 1;
+        else failed += 1;
+      } catch (err) {
+        if (err instanceof NeedsAuthError) throw err;
+        failed += 1;
+      }
+      done += 1;
+      onProgress?.(done, todo.length);
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  return { found: todo.length, moved, failed };
+}
+
 /* ───────────────────────── kopia ustawień w Google ───────────────────────── */
 
 /**
- * Ustawienia aplikacji trzymamy jako jeden ukryty wpis całodniowy 1.01.2000 (stałe ID, prywatny,
- * „wolny” czas). Opis = notka dla człowieka + JSON w bloku ```json. Pulsecal go nie pokazuje (applyRemote).
+ * Ustawienia aplikacji trzymamy jako jeden ukryty wpis całodniowy 1.01.2099 (dawniej 1.01.2000; stałe ID,
+ * prywatny, „wolny” czas). Opis = notka dla człowieka + JSON w bloku ```json. Pulsecal go nie pokazuje (applyRemote).
  */
 export const SETTINGS_EVENT_ID = "pulsecalsettings0";
 const SETTINGS_NOTE =
@@ -792,8 +845,7 @@ export async function writeSettingsBackup(settings: AppSettings, updatedAt: numb
   const body = {
     summary: "Pulsecal — ustawienia (nie usuwaj)",
     description: `${SETTINGS_NOTE}\n\n\`\`\`json\n${JSON.stringify({ updatedAt, settings }, null, 2)}\n\`\`\``,
-    start: { date: "2000-01-01" },
-    end: { date: "2000-01-02" },
+    ...SETTINGS_DAY,
     transparency: "transparent",
     visibility: "private",
     status: "confirmed",
@@ -809,7 +861,7 @@ export async function writeSettingsBackup(settings: AppSettings, updatedAt: numb
 /* ───────────────────────── kopia zadań i epików ───────────────────────── */
 
 /**
- * Każde zadanie/epik to osobny ukryty wpis całodniowy 2.01.2000 (ID „pulsetask<id>”, prywatny, „wolny” czas)
+ * Każde zadanie/epik to osobny ukryty wpis całodniowy 2.01.2099 (dawniej 2000; ID „pulsetask<id>”, prywatny, „wolny” czas)
  * z JSON-em w opisie — jak kopia ustawień, ale osobno, żeby zmiana jednego nie nadpisywała innych
  * (dwa urządzenia) i żeby nie trafić na limit długości jednego opisu.
  */
@@ -868,8 +920,7 @@ function itemBody(i: WorkItem): Record<string, unknown> {
   return {
     summary: `Pulsecal — ${i.kind === "epic" ? "epik" : "zadanie"}: ${i.title}`,
     description: `${ITEM_NOTE}\n\n\`\`\`json\n${JSON.stringify(data, null, 2)}\n\`\`\``,
-    start: { date: "2000-01-02", dateTime: null },
-    end: { date: "2000-01-03", dateTime: null },
+    ...BACKUP_DAY,
     status: "confirmed",
     transparency: "transparent",
     visibility: "private",
@@ -979,7 +1030,7 @@ async function pushItems(): Promise<{ pushed: number; failed: number; error?: Er
 
 /* ───────────────────────── kopia projektów ───────────────────────── */
 
-/** Projekt (projects.ts) jak zadanie: ukryty wpis 2.01.2000, ID „pulseproj<id>”, JSON w opisie. */
+/** Projekt (projects.ts) jak zadanie: ukryty wpis 2.01.2099, ID „pulseproj<id>”, JSON w opisie. */
 const PROJECT_PREFIX = "pulseproj";
 const PROJECT_NOTE =
   "Projekt z aplikacji Pulsecal (kopia zapasowa). Nie usuwaj i nie zmieniaj — Pulsecal odczytuje go " +
@@ -1001,8 +1052,7 @@ function projectBody(p: Project): Record<string, unknown> {
   return {
     summary: `Pulsecal — projekt: ${p.title}`,
     description: `${PROJECT_NOTE}\n\n\`\`\`json\n${JSON.stringify(data)}\n\`\`\``,
-    start: { date: "2000-01-02", dateTime: null },
-    end: { date: "2000-01-03", dateTime: null },
+    ...BACKUP_DAY,
     status: "confirmed",
     transparency: "transparent",
     visibility: "private",
@@ -1075,7 +1125,7 @@ async function pushProjects(): Promise<{ pushed: number; failed: number; error?:
 
 /* ───────────────────────── kopia wgranych grafik ───────────────────────── */
 
-/** Grafika projektu: ukryty wpis 2.01.2000, ID „pulseimg<id>”, JSON z data URL w opisie. */
+/** Grafika projektu: ukryty wpis 2.01.2099, ID „pulseimg<id>”, JSON z data URL w opisie. */
 const ASSET_PREFIX = "pulseimg";
 const ASSET_NOTE =
   "Grafika projektu z aplikacji Pulsecal (kopia zapasowa). Nie usuwaj i nie zmieniaj — Pulsecal odczytuje ją " +
@@ -1086,8 +1136,7 @@ function assetBody(a: ProjectAsset): Record<string, unknown> {
   return {
     summary: "Pulsecal — grafika projektu",
     description: `${ASSET_NOTE}\n\n\`\`\`json\n${JSON.stringify(data)}\n\`\`\``,
-    start: { date: "2000-01-02", dateTime: null },
-    end: { date: "2000-01-03", dateTime: null },
+    ...BACKUP_DAY,
     status: "confirmed",
     transparency: "transparent",
     visibility: "private",

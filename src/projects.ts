@@ -1,7 +1,7 @@
 /**
  * Projekty: grafika (auto, człowiek, własna) + opis + epiki „położone” wokół grafiki, opcjonalnie z łamaną strzałką
  * do punktu na grafice (np. „zmień opony” → koło). Postęp projektu = zrobione zadania we wszystkich jego epikach.
- * Lokalnie tabela `projects` (Dexie v5), kopia w Google jako ukryte wpisy 2.01.2000 (sync/google.ts).
+ * Lokalnie tabela `projects` (Dexie v5), kopia w Google jako ukryte wpisy 2.01.2099 (sync/google.ts).
  */
 import { db, newEventId } from "./db";
 import { ancestorIds, progressOf, type Tree } from "./work";

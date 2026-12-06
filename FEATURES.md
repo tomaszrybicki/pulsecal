@@ -353,7 +353,7 @@ Prosta „jira” do spraw osobistych — trzeci widok „zadania” (obok „ma
   są w panelu bocznym jako paski postępu (zrobione zadania / wszystkie, z pod-epikami); kolor od koralowego
   (mało) do zielonego (gotowe). Od 80% pasek pulsuje, a gdy w epiku nic się nie zmieniło od 7 dni, przygasa
   i „śpi” (unoszące się zZz). Kliknięcie otwiera szczegóły epiku.
-- **Kopia w Google:** każde zadanie i epik to osobny ukryty wpis 2 stycznia 2000 („Pulsecal — epik: …”),
+- **Kopia w Google:** każde zadanie i epik to osobny ukryty wpis 2 stycznia 2099 („Pulsecal — epik: …”),
   razem z priorytetem, terminem, szacunkiem, własnymi polami, komentarzami i przypięciem. Przypisanie wpisu do epiku też synchronizuje się
   z Google (w ukrytych danych wpisu).
 
@@ -382,7 +382,7 @@ Prosta „jira” do spraw osobistych — trzeci widok „zadania” (obok „ma
   wpis z epiku, który leży w projekcie → z boku na ok. 5 s wysuwa się podgląd projektu; grafika dopełnia się
   do nowego postępu, obok „+1”. Staje po przeciwnej stronie niż przegląd dnia, najechanie myszą go zatrzymuje,
   kliknięcie otwiera projekt. W samym widoku „projekty” się nie pokazuje.
-- **Kopia w Google:** każdy projekt to ukryty wpis 2 stycznia 2000 („Pulsecal — projekt: …”). Projekty startowe
+- **Kopia w Google:** każdy projekt to ukryty wpis 2 stycznia 2099 („Pulsecal — projekt: …”). Projekty startowe
   wysyłają się dopiero po pierwszej zmianie, więc drugie urządzenie nie nadpisze ich pustą wersją. Wgrana grafika
   ma osobny ukryty wpis („Pulsecal — grafika projektu”); gdyby Google jej nie przyjął, zostaje tylko na tym
   urządzeniu (jedno ostrzeżenie), a na innych w jej miejscu widać „grafika się wczytuje…”.
@@ -414,8 +414,10 @@ Prosta „jira” do spraw osobistych — trzeci widok „zadania” (obok „ma
 
   Liczba obok kropki to wpisy czekające na wysłanie.
 - **Kopia ustawień:** ukryte tagi, reguły tagów, interwał odpytywania, panel boczny i motyw zapisują się też
-  w Google, w ukrytym wpisie „Pulsecal — ustawienia (nie usuwaj)” z 1 stycznia 2000. Na nowym urządzeniu
+  w Google, w ukrytym wpisie „Pulsecal — ustawienia (nie usuwaj)” z 1 stycznia 2099. Na nowym urządzeniu
   po połączeniu odtwarzają się same (albo po kliknięciu „Przywróć”, jeśli tu były już zmieniane).
+- **Stare kopie z 2000 roku:** do v0.59 ukryte kopie leżały na 1–2 stycznia 2000. Przycisk „Przenieś stare kopie
+  z 2000 r. na 2099 r.” w oknie „Google Calendar” przenosi je (zmienia tylko datę, z postępem i podsumowaniem).
 - **Komunikaty:** krótkie, sprężyste powiadomienia nad dolnym paskiem.
 
 ### Wygląd i dostępność

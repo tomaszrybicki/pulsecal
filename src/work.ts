@@ -1,7 +1,7 @@
 /**
  * Zadania i epiki — prosta „jira” do spraw osobistych.
  * Epik grupuje zadania i inne epiki; zadanie może mieć wpis w kalendarzu (eventId / seriesId, links.ts).
- * Lokalnie tabela `items` (Dexie), kopia w Google jako ukryte wpisy 2.01.2000 (sync/google.ts).
+ * Lokalnie tabela `items` (Dexie), kopia w Google jako ukryte wpisy 2.01.2099 (sync/google.ts).
  */
 import { db, newEventId } from "./db";
 import { addDays, formatClock, formatDayShort, sameDay } from "./time";

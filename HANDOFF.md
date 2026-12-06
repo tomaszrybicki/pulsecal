@@ -116,6 +116,20 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.60.0: hidden backups moved from 2000 to 2099
+- Owner's Google Calendar iPhone app finds every event in search but draws only ~30 in the grid (also new ones,
+  from the web too). Hypothesis (unconfirmed): the hidden Pulsecal backups in year 2000 (some with huge
+  descriptions, e.g. image data URLs) confuse the app. Owner asked to move them to a future date.
+- `sync/google.ts`: `SETTINGS_DAY` (2099-01-01) and `BACKUP_DAY` (2099-01-02) used by `writeSettingsBackup`,
+  `itemBody`, `projectBody`, `assetBody`. `moveLegacyBackups(onProgress)` lists items / projects / assets by
+  `privateExtendedProperty` + the settings event by id, and PATCHes only start/end of those still in 2000
+  (4 at a time). Button in SettingsSheet („Przenieś stare kopie z 2000 r. na 2099 r.”) with progress + summary.
+  Reading never looked at the date, so mixed 2000/2099 states are fine; JSON `updatedAt` doesn't change, so the
+  incremental pull after the PATCHes changes nothing locally.
+- Old app versions on other devices still write 2000 when they save a backup; the button can be run again.
+- If the iPhone app still hides events after the move, the next suspect is the size of the backups
+  (move them to a separate calendar — needs the `calendar.app.created` scope and a new consent).
+
 ## v0.59.0: drag an entry out of the day overview
 - App `planDrag` has a third mode „move” (`event` instead of `task`): `startMoveDrag(e, x, y)` from DayPanel
   (`onDragOut`). Same window listeners / `planTargetAt` as task planning; drop → `dropEventAt(e, day, minutes)`:

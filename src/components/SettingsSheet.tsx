@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { MIN_POLL_SEC } from "../hooks/useGoogleSync";
 import { backdropMotion, sheetMotion } from "./sheetMotion";
-import { hasValidToken, listCalendars, type CalendarInfo } from "../sync/google";
+import { NeedsAuthError, hasValidToken, listCalendars, moveLegacyBackups, type CalendarInfo } from "../sync/google";
 import type { SyncState } from "../types";
 import { formatClock } from "../time";
 
@@ -36,6 +36,39 @@ export function SettingsSheet(p: Props) {
   const [calendars, setCalendars] = useState<CalendarInfo[] | null>(null);
   const [calDraft, setCalDraft] = useState(p.calendarId);
   const [pollDraft, setPollDraft] = useState(String(p.pollSec));
+  // przeniesienie starych ukrytych kopii z 2000 r. na 2099 r.
+  const [legacy, setLegacy] = useState<{ busy: boolean; done: number; total: number; msg: string }>({
+    busy: false,
+    done: 0,
+    total: 0,
+    msg: "",
+  });
+  const runLegacy = async () => {
+    setLegacy({ busy: true, done: 0, total: 0, msg: "" });
+    try {
+      const r = await moveLegacyBackups((done, total) => setLegacy((l) => ({ ...l, done, total })));
+      setLegacy({
+        busy: false,
+        done: r.moved,
+        total: r.found,
+        msg: !r.found
+          ? "W 2000 r. nie ma już żadnych kopii — wszystkie są na 2099 r."
+          : `Przeniesiono ${r.moved} z ${r.found}${r.failed ? `; nie udało się: ${r.failed} (kliknij jeszcze raz)` : ""}.`,
+      });
+    } catch (err) {
+      setLegacy({
+        busy: false,
+        done: 0,
+        total: 0,
+        msg:
+          err instanceof NeedsAuthError
+            ? "Sesja Google wygasła — kliknij „Połącz ponownie” i spróbuj jeszcze raz."
+            : err instanceof Error
+              ? err.message
+              : "Nie udało się.",
+      });
+    }
+  };
 
   useEffect(() => setCalDraft(p.calendarId), [p.calendarId]);
 
@@ -152,6 +185,27 @@ export function SettingsSheet(p: Props) {
           W Google Cloud: utwórz projekt → włącz Calendar API → OAuth client typu Web → dodaj
           origin tej aplikacji (np. http://localhost:5173 oraz origin PWA).
         </p>
+        <div className="field legacy-box">
+          Ukryte kopie zapasowe
+          <p className="hint">
+            Zadania, epiki, projekty, grafiki i ustawienia mają w Google ukryte wpisy „Pulsecal — …”. Dawniej leżały
+            na 1–2 stycznia 2000, teraz na 1–2 stycznia 2099. Przycisk przenosi stare wpisy z 2000 r. — zmienia się
+            tylko data, nic nie znika.
+          </p>
+          <button
+            type="button"
+            className="ghost"
+            disabled={!p.linked || p.state === "expired" || legacy.busy}
+            onClick={() => void runLegacy()}
+          >
+            {legacy.busy
+              ? legacy.total
+                ? `Przenoszę… ${legacy.done} / ${legacy.total}`
+                : "Szukam kopii z 2000 r.…"
+              : "Przenieś stare kopie z 2000 r. na 2099 r."}
+          </button>
+          {legacy.msg && <p className="hint">{legacy.msg}</p>}
+        </div>
         <div className="row-actions">
           {p.linked && p.state !== "expired" ? (
             <button type="button" className="ghost" onClick={p.onDisconnect}>

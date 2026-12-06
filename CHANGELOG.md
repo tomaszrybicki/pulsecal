@@ -3,6 +3,18 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.60.0] – 2026-12-06: ukryte kopie przeniesione z 2000 na 2099 rok
+
+- **Ukryte kopie w Google są teraz na 1–2 stycznia 2099** (zadania, epiki, projekty, grafiki projektów
+  i ustawienia), zamiast na 1–2 stycznia 2000. Każdy nowy zapis kopii od razu trafia na nową datę.
+- **Przycisk „Przenieś stare kopie z 2000 r. na 2099 r.”** w oknie „Google Calendar” (kropka w prawym górnym
+  rogu albo „ustawienia” → „Google Calendar…”): wyszukuje w Google wszystkie stare ukryte wpisy z 2000 roku
+  i przenosi je na 2099 rok. Zmienia się tylko data — opis, dane i ID zostają, więc nic nie znika i nic się
+  nie dubluje. W trakcie widać postęp („Przenoszę… 37 / 120”), na końcu podsumowanie. Wymaga połączenia
+  z Google; można go kliknąć ponownie (np. gdy coś się nie przeniosło albo inne urządzenie ze starą wersją
+  zapisało kopię w 2000 r.).
+- Odczyt kopii nie zależy od daty, więc wpisy z 2000 i 2099 roku działają tak samo, także w trakcie przenoszenia.
+
 ## [0.59.0] – 2026-12-05: przeciąganie wpisu z przeglądu dnia na kalendarz
 
 - **Przeciągnij wpis z przeglądu dnia na dowolny dzień:** chwyć wiersz (myszą: wciśnij i przesuń; palcem:

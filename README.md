@@ -61,7 +61,7 @@ flowchart LR
 - **Źródłem prawdy jest lokalna baza.** Interfejs nigdy nie czeka na Google: zmiana zapisuje się na urządzeniu,
   a do Google wysyła się w tle. Bez internetu kolejka czeka na jego powrót.
 - **Google Calendar to kopia zapasowa.** Wpisy są zwykłymi wydarzeniami w wybranym kalendarzu. Zadania, epiki
-  i ustawienia aplikacji też mają kopię w Google, jako ukryte wpisy z 2 stycznia 2000.
+  i ustawienia aplikacji też mają kopię w Google, jako ukryte wpisy z 2 stycznia 2099.
 - **Bez własnego serwera.** Logowanie odbywa się w przeglądarce (Google Identity Services), a dane idą tylko
   między przeglądarką a Twoim kontem Google.
 

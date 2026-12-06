@@ -115,14 +115,15 @@ scripts/serve.mjs         owner's always-on server: builds the latest commit int
   instances). Never push an instance automatically (tag rules on instances stay local): a PATCH detaches it
   from the series.
 - Tasks/epics (`WorkItem`, Dexie v4 table `items`, `parentId` "" = top level): every change via `saveItem()`
-  (`pending = 1`). Backup = one hidden all-day Google event per item on 2000-01-02, id `pulsetask<id>`,
+  (`pending = 1`). Backup = one hidden all-day Google event per item on 2099-01-02 (`BACKUP_DAY`; before v0.60
+  2000-01-02 — `moveLegacyBackups()` moves old ones, reading never depends on the date), id `pulsetask<id>`,
   JSON in a ```json block, `private.pulseType=item`; full pull lists them with `privateExtendedProperty`,
   incremental pull routes them to `applyRemoteItem`. Events link via `CalEvent.epicId` (`private.pulseEpic`,
   always sent, "" = none). Epics contain only tasks: a task may link one event (`WorkItem.eventId`) or a series
   (`seriesId`); `links.ts` `reconcileLinks()` creates tasks for events in epics (deterministic `linkedTaskId`),
   keeps epic/title in sync (newer `updatedAt` wins) and sets auto status unless `statusManual`.
 - Projects (`Project`, Dexie v5 table `projects`): every change via `saveProject()`/`changeProject()` (`pending = 1`).
-  Backup like items: hidden event 2000-01-02, id `pulseproj<id>`, `private.pulseType=project`. Starter projects
+  Backup like items: hidden event 2099-01-02, id `pulseproj<id>`, `private.pulseType=project`. Starter projects
   (`starterauto`, `starterja`) are created with `pending: 0` so they never overwrite a real copy in Google.
   Own images live in Dexie v6 table `assets` (data URL), backed up separately as `pulseimg<id>` (`pulseType=asset`).
 - Times are stored as epoch ms (local time). All-day `end` = **last millisecond of the last day**;
