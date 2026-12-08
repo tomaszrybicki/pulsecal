@@ -36,7 +36,7 @@ import { DESKTOP_QUERY, useMediaQuery } from "./hooks/useMediaQuery";
 import { useNow } from "./hooks/useNow";
 import { useSettingsBackup } from "./hooks/useSettingsBackup";
 import { useTheme } from "./hooks/useTheme";
-import { getMoveThreshold, moveFields, moveStep, setMoveThreshold } from "./moves";
+import { getMovePulse, getMoveThreshold, moveFields, moveStep, setMovePulse, setMoveThreshold } from "./moves";
 import { DeadlineContext, getDeadlineDays, setDeadlineDays } from "./deadline";
 import { reconcileLinks, unlinkSeries } from "./links";
 import {
@@ -177,6 +177,7 @@ export function App() {
   const [rules, setRules] = useState<TagRule[]>(getTagRules);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [moveThreshold, setMoveThresholdState] = useState(getMoveThreshold);
+  const [movePulse, setMovePulseState] = useState(getMovePulse);
   const [deadlineDays, setDeadlineDaysState] = useState(getDeadlineDays);
   // wpis przeniesiony po raz N-ty → pełna edycja z kursorem w tytule i podpowiedzią „prosty krok”
   const [stuckId, setStuckId] = useState<string | null>(null);
@@ -386,6 +387,7 @@ export function App() {
     theme.pref,
     tagColorsVer,
     moveThreshold,
+    movePulse,
     deadlineDays,
     workFields,
     prodHours,
@@ -1677,6 +1679,7 @@ export function App() {
             onPatch={(id, p) => void patchEvent(id, p)}
             onCreateEpic={createEpicNamed}
             onDragOut={startMoveDrag}
+            movePulse={movePulse}
           />
         )}
       </AnimatePresence>
@@ -1744,6 +1747,11 @@ export function App() {
             onMoveThreshold={(v) => {
               setMoveThreshold(v);
               setMoveThresholdState(v);
+            }}
+            movePulse={movePulse}
+            onMovePulse={(v) => {
+              setMovePulse(v);
+              setMovePulseState(v);
             }}
             deadlineDays={deadlineDays}
             onDeadlineDays={(v) => {

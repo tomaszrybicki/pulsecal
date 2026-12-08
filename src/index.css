@@ -6542,6 +6542,46 @@ body.plan-dragging .epic-banner {
   color: var(--ink-soft);
 }
 
+/* przeniesiony ponad N razy (ustawienie): licznik bije jak serce — podwójne „tuk-tuk” i czerwona poświata */
+.dx-mv.beat {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0 6px;
+  background: color-mix(in srgb, #e5484d 16%, transparent);
+  color: color-mix(in srgb, #e5484d 88%, var(--ink));
+  font-weight: 700;
+  transform-origin: center;
+  animation: mv-heart 1.25s ease-in-out infinite;
+}
+
+@keyframes mv-heart {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 color-mix(in srgb, #e5484d 45%, transparent);
+  }
+  14% {
+    transform: scale(1.28);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 5px color-mix(in srgb, #e5484d 0%, transparent);
+  }
+  70%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-mv.beat {
+    animation: none;
+  }
+}
+
 .dx-list li.urgent .dx-title {
   font-weight: 600;
 }

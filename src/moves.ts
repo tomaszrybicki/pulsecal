@@ -19,6 +19,27 @@ export function setMoveThreshold(n: number): void {
   localStorage.setItem(THRESHOLD_KEY, String(n));
 }
 
+/** Powyżej tylu przeniesień licznik ↷N w przeglądzie dnia pulsuje jak serce (ustawienie). */
+const PULSE_KEY = "pulsecal:move-pulse";
+export const DEFAULT_MOVE_PULSE = 20;
+
+export function getMovePulse(): number {
+  try {
+    const v = Number(localStorage.getItem(PULSE_KEY));
+    return Number.isFinite(v) && v >= 1 ? Math.round(v) : DEFAULT_MOVE_PULSE;
+  } catch {
+    return DEFAULT_MOVE_PULSE;
+  }
+}
+
+export function setMovePulse(n: number): void {
+  try {
+    localStorage.setItem(PULSE_KEY, String(n));
+  } catch {
+    /* prywatne okno */
+  }
+}
+
 /** Nowa wartość licznika po zmianie startu wpisu. */
 export function countMove(prev: Pick<CalEvent, "start" | "moves">, nextStart: number): number {
   const n = prev.moves ?? 0;

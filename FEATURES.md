@@ -272,6 +272,8 @@ logowanie Google bez własnego serwera (Google Identity Services).
 
 ### Licznik przeniesień
 
+- **Serce:** w przeglądzie dnia licznik ↷N wpisu przeniesionego więcej niż N razy („ustawienia” → „przenoszenie”,
+  domyślnie 20) jest czerwony i pulsuje jak serce (podwójne „tuk-tuk”).
 - Wpis liczy, ile razy trafił na inny dzień (przeciągnięcie, „>”/„>>”, zmiana daty, przeniesienie w Google).
   Widać to jako „↷N” na wpisie, w przeglądzie dnia i w edycji. Zmiana godziny w tym samym dniu się nie liczy.
 - Co N przeniesień („ustawienia”, domyślnie 10) pojawia się krótka informacja i od razu otwiera się pełna edycja

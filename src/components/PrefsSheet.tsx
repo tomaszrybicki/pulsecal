@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DEFAULT_MOVE_THRESHOLD } from "../moves";
+import { DEFAULT_MOVE_PULSE, DEFAULT_MOVE_THRESHOLD } from "../moves";
 import { DEFAULT_SLOT_MIN, minutesLabel, type ProdHours } from "../prefs";
 import { ANIM_MODES, type AnimMode } from "../motionPrefs";
 import { ACHIEVEMENTS, CHEER_MODES, getCheerMode, getStats, reached, setCheerMode, type CheerMode } from "../cheers";
@@ -10,6 +10,9 @@ import { DEFAULT_DEADLINE_DAYS, deadlineColor, deadlineLabel } from "../deadline
 type Props = {
   moveThreshold: number;
   onMoveThreshold: (n: number) => void;
+  /** Powyżej tylu przeniesień licznik w przeglądzie dnia pulsuje. */
+  movePulse: number;
+  onMovePulse: (n: number) => void;
   /** Deadline: powyżej tylu dni plakietka jest niebieska. */
   deadlineDays: number;
   onDeadlineDays: (n: number) => void;
@@ -41,6 +44,7 @@ const clampInt = (v: string, min: number, max: number, fallback: number) =>
 /** Ustawienia aplikacji (odnośnik „ustawienia” na dole panelu bocznego). */
 export function PrefsSheet(p: Props) {
   const [moveDraft, setMoveDraft] = useState(String(p.moveThreshold));
+  const [pulseDraft, setPulseDraft] = useState(String(p.movePulse));
   const [slotDraft, setSlotDraft] = useState(String(p.slotMin));
   const [dlDraft, setDlDraft] = useState(String(p.deadlineDays));
   const dlDays = clampInt(dlDraft, 1, 60, DEFAULT_DEADLINE_DAYS);
@@ -173,6 +177,26 @@ export function PrefsSheet(p: Props) {
           Po {moveDraft || "N"} przeniesieniach otwiera się pełna edycja wpisu z kursorem w tytule; potem wpis można
           znowu przenieść {moveDraft || "N"} razy, zanim pojawi się ponownie. W oknie wpisu wyłączysz ją dla jednego wpisu
           („wyłącz podpowiedź” przy liczniku ↷).
+        </p>
+        <label className="field">
+          Licznik przeniesień w przeglądzie dnia pulsuje, gdy wpis przeniesiono więcej niż (razy)
+          <input
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={999}
+            value={pulseDraft}
+            onChange={(e) => setPulseDraft(e.target.value)}
+            onBlur={() => {
+              const v = clampInt(pulseDraft, 1, 999, DEFAULT_MOVE_PULSE);
+              setPulseDraft(String(v));
+              p.onMovePulse(v);
+            }}
+          />
+        </label>
+        <p className="hint">
+          Np. <span className="dx-mv beat">↷{(Number(pulseDraft) || DEFAULT_MOVE_PULSE) + 1}</span> — wpis, który ciągle
+          odkładasz, bije jak serce, żeby nie dało się go przeoczyć.
         </p>
       </section>
 

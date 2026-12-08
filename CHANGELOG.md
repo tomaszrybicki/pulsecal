@@ -3,6 +3,15 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.61.0] – 2026-12-08: licznik przeniesień bije jak serce
+
+- **Często odkładane wpisy pulsują:** w przeglądzie dnia licznik przeniesień (↷N) wpisu przeniesionego więcej
+  niż 20 razy jest czerwony i bije jak serce — podwójne „tuk-tuk” z delikatną czerwoną poświatą, żeby taki
+  wpis nie dało się przeoczyć. Po najechaniu: „Przeniesiony 23× — ponad 20 razy”.
+- **Próg w ustawieniach:** „ustawienia” → „przenoszenie” → „Licznik przeniesień w przeglądzie dnia pulsuje,
+  gdy wpis przeniesiono więcej niż (razy)”, domyślnie 20, z podglądem. Ustawienie jest też w kopii ustawień
+  w Google. Przy wyłączonych animacjach licznik jest tylko czerwony.
+
 ## [0.60.0] – 2026-12-06: ukryte kopie przeniesione z 2000 na 2099 rok
 
 - **Ukryte kopie w Google są teraz na 1–2 stycznia 2099** (zadania, epiki, projekty, grafiki projektów

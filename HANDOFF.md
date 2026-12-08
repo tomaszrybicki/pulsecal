@@ -116,6 +116,14 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.61.0: heartbeat on often-moved entries
+- `moves.ts` `getMovePulse`/`setMovePulse` (`pulsecal:move-pulse`, default 20, in the settings backup as
+  `movePulse`). App passes `movePulse` to DayPanel; `.dx-mv.beat` when `moves > movePulse` (CSS `mv-heart`,
+  off with reduced motion / `html[data-anim="off"]`). PrefsSheet input in „przenoszenie” with a live sample.
+- Resolved (not a Pulsecal bug): the owner's Google Calendar iPhone app shows at most 30 all-day events per day
+  since Dec 2025 (Google Community thread 401406136, no fix from Google). The 2000 → 2099 backup move stays; it
+  is harmless.
+
 ## v0.60.0: hidden backups moved from 2000 to 2099
 - Owner's Google Calendar iPhone app finds every event in search but draws only ~30 in the grid (also new ones,
   from the web too). Hypothesis (unconfirmed): the hidden Pulsecal backups in year 2000 (some with huge

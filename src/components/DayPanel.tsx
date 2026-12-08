@@ -78,6 +78,8 @@ type Props = {
   onCreateEpic: (name: string) => string;
   /** Przeciągnięcie wpisu z przeglądu na kalendarz (App prowadzi dalej i przenosi wpis po upuszczeniu). */
   onDragOut?: (e: CalEvent, x: number, y: number) => void;
+  /** Powyżej tylu przeniesień licznik ↷N pulsuje jak serce (ustawienie). */
+  movePulse?: number;
 };
 
 const HEAD_H = 58;
@@ -145,6 +147,7 @@ export function DayPanel({
   onPatch,
   onCreateEpic,
   onDragOut,
+  movePulse = 20,
 }: Props) {
   const reduce = useReducedMotion();
   const epics = useContext(EpicContext);
@@ -404,7 +407,10 @@ export function DayPanel({
         <EpicTag id={e.epicId} />
         {e.tags?.length ? <span className="dx-tags">{e.tags.join(", ")}</span> : null}
         {e.moves ? (
-          <span className="dx-mv" title={`Przeniesiony ${e.moves}×`}>
+          <span
+            className={`dx-mv${e.moves > movePulse ? " beat" : ""}`}
+            title={e.moves > movePulse ? `Przeniesiony ${e.moves}× — ponad ${movePulse} razy` : `Przeniesiony ${e.moves}×`}
+          >
             ↷{e.moves}
           </span>
         ) : null}
