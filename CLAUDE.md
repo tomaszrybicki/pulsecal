@@ -83,6 +83,7 @@ src/
     DeadlineBadge.tsx     days-left pill on events (map, month, day overview)
     QuickAssign.tsx       day overview „⚡ przypisz”: one entry at a time, epics left / tags right, keys 1–9 / ⇧1–9
     Slingshot.tsx         slingshot on ">>" in the day overview: hold/pull → semicircle of +2…+7 days / 2 weeks
+    ZenGroom.tsx          full-screen „simple step” prompt (zen mode): new title, estimate, next steps, skip lockout
     MovesHint.tsx         "↷ przeniesiony N×" + per-event "wyłącz podpowiedź" toggle (QuickCard, EventSheet)
     Sidebar.tsx           left panel: action buttons, MiniCalendar, tag filter list (docked / drawer)
     MiniCalendar.tsx      mini month with ISO week numbers; drag or week number → WeekSelection

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DEFAULT_MOVE_PULSE, DEFAULT_MOVE_THRESHOLD } from "../moves";
+import { DEFAULT_MOVE_PULSE, DEFAULT_MOVE_THRESHOLD, DEFAULT_ZEN_SECONDS } from "../moves";
 import { DEFAULT_SLOT_MIN, minutesLabel, type ProdHours } from "../prefs";
 import { ANIM_MODES, type AnimMode } from "../motionPrefs";
 import { ACHIEVEMENTS, CHEER_MODES, getCheerMode, getStats, reached, setCheerMode, type CheerMode } from "../cheers";
@@ -13,6 +13,11 @@ type Props = {
   /** Powyżej tylu przeniesień licznik w przeglądzie dnia pulsuje. */
   movePulse: number;
   onMovePulse: (n: number) => void;
+  /** Podpowiedź „prosty krok” na pełnym ekranie + czas przed „Pomiń”. */
+  zenGroom: boolean;
+  onZenGroom: (on: boolean) => void;
+  zenSeconds: number;
+  onZenSeconds: (n: number) => void;
   /** Deadline: powyżej tylu dni plakietka jest niebieska. */
   deadlineDays: number;
   onDeadlineDays: (n: number) => void;
@@ -45,6 +50,7 @@ const clampInt = (v: string, min: number, max: number, fallback: number) =>
 export function PrefsSheet(p: Props) {
   const [moveDraft, setMoveDraft] = useState(String(p.moveThreshold));
   const [pulseDraft, setPulseDraft] = useState(String(p.movePulse));
+  const [zenDraft, setZenDraft] = useState(String(p.zenSeconds));
   const [slotDraft, setSlotDraft] = useState(String(p.slotMin));
   const [dlDraft, setDlDraft] = useState(String(p.deadlineDays));
   const dlDays = clampInt(dlDraft, 1, 60, DEFAULT_DEADLINE_DAYS);
@@ -197,6 +203,36 @@ export function PrefsSheet(p: Props) {
         <p className="hint">
           Np. <span className="dx-mv beat">↷{(Number(pulseDraft) || DEFAULT_MOVE_PULSE) + 1}</span> — wpis, który ciągle
           odkładasz, bije jak serce, żeby nie dało się go przeoczyć.
+        </p>
+        <label className="toggle">
+          <input type="checkbox" checked={p.zenGroom} onChange={(e) => p.onZenGroom(e.target.checked)} />
+          <span className="toggle-track" aria-hidden>
+            <span className="toggle-knob" />
+          </span>
+          Podpowiedź „prosty krok” na pełnym ekranie (tryb skupienia)
+        </label>
+        <label className="field">
+          Czas na przemyślenie, zanim da się pominąć (sekundy)
+          <input
+            type="number"
+            inputMode="numeric"
+            min={0}
+            max={120}
+            disabled={!p.zenGroom}
+            value={zenDraft}
+            onChange={(e) => setZenDraft(e.target.value)}
+            onBlur={() => {
+              const n = Number(zenDraft);
+              const v = Number.isFinite(n) && zenDraft.trim() !== "" ? Math.min(120, Math.max(0, Math.round(n))) : DEFAULT_ZEN_SECONDS;
+              setZenDraft(String(v));
+              p.onZenSeconds(v);
+            }}
+          />
+        </label>
+        <p className="hint">
+          Gdy wpis wraca N-ty raz, cały ekran zajmuje spokojne okno: nowa nazwa (pierwszy, mały krok), ile to zajmie
+          i kolejne kroki do notatki. Przez {zenDraft || DEFAULT_ZEN_SECONDS} s nie da się go pominąć ani zamknąć — można
+          tylko zapisać zmienioną nazwę albo kroki. 0 = „Pomiń” od razu.
         </p>
       </section>
 

@@ -6,7 +6,7 @@
 import { getTagRules, withDefaultRules, type TagRule } from "./tagRules";
 import type { WorkField } from "./types";
 import { getWorkFields, setWorkFields } from "./work";
-import { getMovePulse, getMoveThreshold, setMovePulse, setMoveThreshold } from "./moves";
+import { getMovePulse, getMoveThreshold, getZenGroom, getZenSeconds, setMovePulse, setMoveThreshold, setZenGroom, setZenSeconds } from "./moves";
 import { getDeadlineDays, setDeadlineDays } from "./deadline";
 import { getProdHours, getRequireEstimate, getSlotMin, setProdHours, setRequireEstimate, setSlotMin } from "./prefs";
 import { getPaintTags, getTagColors, reloadPaintTags, reloadTagColors } from "./tags";
@@ -27,6 +27,9 @@ export type AppSettings = {
   moveThreshold?: number;
   /** Powyżej ilu przeniesień licznik w przeglądzie dnia pulsuje. */
   movePulse?: number;
+  /** Podpowiedź „prosty krok” na pełnym ekranie (tryb skupienia) i czas przed „Pomiń”. */
+  zenGroom?: boolean;
+  zenSeconds?: number;
   /** Deadline: powyżej tylu dni plakietka jest niebieska. */
   deadlineDays?: number;
   /** Własne pola zadań (definicje). */
@@ -83,6 +86,8 @@ export function collectSettings(): AppSettings {
     paintTags: getPaintTags(),
     moveThreshold: getMoveThreshold(),
     movePulse: getMovePulse(),
+    zenGroom: getZenGroom(),
+    zenSeconds: getZenSeconds(),
     deadlineDays: getDeadlineDays(),
     rulesV: 2,
     workFields: getWorkFields(),
@@ -140,6 +145,8 @@ export function applySettings(b: SettingsBackup): void {
   reloadPaintTags();
   if (s.moveThreshold) setMoveThreshold(s.moveThreshold);
   if (s.movePulse) setMovePulse(s.movePulse);
+  if (typeof s.zenGroom === "boolean") setZenGroom(s.zenGroom);
+  if (typeof s.zenSeconds === "number") setZenSeconds(s.zenSeconds);
   if (s.deadlineDays) setDeadlineDays(s.deadlineDays);
   if (Array.isArray(s.workFields)) setWorkFields(s.workFields);
   if (typeof s.prodFrom === "number" && typeof s.prodTo === "number" && s.prodTo > s.prodFrom) {

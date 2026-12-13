@@ -8358,3 +8358,247 @@ html[data-anim="off"] *::after {
     font-size: 1.05rem;
   }
 }
+
+/* ── tryb skupienia: „prosty krok” na pełnym ekranie (ZenGroom) ── */
+
+.zen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: calc(var(--safe-top) + 28px) 20px calc(var(--safe-bot) + 28px);
+  background: var(--paper);
+}
+
+.zen-blob {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(74vmin, 640px);
+  height: min(74vmin, 640px);
+  margin: calc(min(74vmin, 640px) / -2) 0 0 calc(min(74vmin, 640px) / -2);
+  border-radius: 42% 58% 61% 39% / 45% 41% 59% 55%;
+  background: radial-gradient(
+    circle at 38% 36%,
+    color-mix(in srgb, #8fbf9f 34%, transparent),
+    color-mix(in srgb, #c9b8e8 18%, transparent) 55%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  animation:
+    zen-breathe 7s ease-in-out infinite,
+    zen-morph 15s ease-in-out infinite alternate;
+}
+
+@keyframes zen-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes zen-morph {
+  0% {
+    border-radius: 42% 58% 61% 39% / 45% 41% 59% 55%;
+  }
+  50% {
+    border-radius: 58% 42% 38% 62% / 52% 60% 40% 48%;
+  }
+  100% {
+    border-radius: 47% 53% 55% 45% / 38% 52% 48% 62%;
+  }
+}
+
+.zen-inner {
+  position: relative;
+  width: min(720px, 100%);
+}
+
+.zen-shake {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zen-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.zen-q {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 4.2vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.zen-why {
+  margin: 0;
+  max-width: 560px;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.zen-was {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.zen-title {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid var(--ink-faint);
+  padding: 8px 2px 10px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3.8vw, 2.4rem);
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.zen-title:focus {
+  border-color: var(--ink);
+}
+
+.zen-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.zen-row .est-picker {
+  margin: 0;
+}
+
+.zen-label {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.zen-steps {
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--ink-faint);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.zen-steps:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--ink-soft);
+}
+
+.zen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 6px;
+}
+
+.zen-save {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 28px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.12s;
+}
+
+.zen-save:active {
+  transform: scale(0.96);
+}
+
+.zen-save.off {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.zen-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.zen-skip.locked {
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.zen-ring {
+  width: 20px;
+  height: 20px;
+  transform: rotate(-90deg);
+}
+
+.zen-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.zen-ring .track {
+  stroke: var(--ink-faint);
+}
+
+.zen-ring .left {
+  stroke: var(--ink-soft);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+.zen-nudge-off {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.82rem;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.zen-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zen-blob {
+    animation: none;
+  }
+}

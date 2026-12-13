@@ -116,6 +116,17 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.62.0: zen mode for the „simple step” prompt
+- `components/ZenGroom.tsx`: full-screen overlay (z 200, opaque paper, breathing / morphing blob). `promptMoved`
+  in App opens it when `getZenGroom()` (else the old full editor with the stuck hint). Settings in `moves.ts`:
+  `pulsecal:zen-groom` (default on), `pulsecal:zen-seconds` (default 5, 0–120), both in the settings backup
+  (`zenGroom`, `zenSeconds`) and in PrefsSheet → „przenoszenie”.
+- Lockout: for `seconds` the skip button / Esc only shake the card (`useAnimate`, no remount so focus stays);
+  „zapisz” works only if the title, estimate or steps changed. A window capture keydown listener swallows Esc /
+  Ctrl+Enter so nothing underneath reacts. Save → `patchEvent(id, { title, notes, estimate })`; steps are appended
+  to the notes as „Kolejne kroki:\n- …”. „nie pytaj przy tym wpisie” → `nudgeOff`.
+- A page reload during the lockout drops the overlay (state only) — acceptable.
+
 ## v0.61.0: heartbeat on often-moved entries
 - `moves.ts` `getMovePulse`/`setMovePulse` (`pulsecal:move-pulse`, default 20, in the settings backup as
   `movePulse`). App passes `movePulse` to DayPanel; `.dx-mv.beat` when `moves > movePulse` (CSS `mv-heart`,

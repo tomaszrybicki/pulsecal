@@ -32,6 +32,48 @@ export function getMovePulse(): number {
   }
 }
 
+/**
+ * Tryb skupienia przy podpowiedzi „prosty krok”: pełny ekran bez rozpraszaczy (ZenGroom.tsx) zamiast okna edycji.
+ * Przez `zenSeconds` sekund nie da się pominąć (czas na nową nazwę i przemyślenie kolejnych kroków).
+ */
+const ZEN_KEY = "pulsecal:zen-groom";
+const ZEN_SECONDS_KEY = "pulsecal:zen-seconds";
+export const DEFAULT_ZEN_SECONDS = 5;
+
+export function getZenGroom(): boolean {
+  try {
+    return localStorage.getItem(ZEN_KEY) !== "0";
+  } catch {
+    return true;
+  }
+}
+
+export function setZenGroom(on: boolean): void {
+  try {
+    localStorage.setItem(ZEN_KEY, on ? "1" : "0");
+  } catch {
+    /* prywatne okno */
+  }
+}
+
+export function getZenSeconds(): number {
+  try {
+    const raw = localStorage.getItem(ZEN_SECONDS_KEY);
+    const v = Number(raw);
+    return raw !== null && Number.isFinite(v) && v >= 0 ? Math.min(120, Math.round(v)) : DEFAULT_ZEN_SECONDS;
+  } catch {
+    return DEFAULT_ZEN_SECONDS;
+  }
+}
+
+export function setZenSeconds(n: number): void {
+  try {
+    localStorage.setItem(ZEN_SECONDS_KEY, String(n));
+  } catch {
+    /* prywatne okno */
+  }
+}
+
 export function setMovePulse(n: number): void {
   try {
     localStorage.setItem(PULSE_KEY, String(n));

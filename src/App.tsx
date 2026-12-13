@@ -19,6 +19,7 @@ import { TagRulesSheet } from "./components/TagRulesSheet";
 import { TasksView } from "./components/TasksView";
 import { ProjectsView } from "./components/ProjectsView";
 import { ProjectPeek, type PeekState } from "./components/ProjectPeek";
+import { ZenGroom } from "./components/ZenGroom";
 import { projectProgress, projectsForEpic, setActiveProject } from "./projects";
 import { WorkItemSheet } from "./components/WorkItemSheet";
 import { WorkFieldsSheet } from "./components/WorkFieldsSheet";
@@ -36,7 +37,18 @@ import { DESKTOP_QUERY, useMediaQuery } from "./hooks/useMediaQuery";
 import { useNow } from "./hooks/useNow";
 import { useSettingsBackup } from "./hooks/useSettingsBackup";
 import { useTheme } from "./hooks/useTheme";
-import { getMovePulse, getMoveThreshold, moveFields, moveStep, setMovePulse, setMoveThreshold } from "./moves";
+import {
+  getMovePulse,
+  getMoveThreshold,
+  getZenGroom,
+  getZenSeconds,
+  moveFields,
+  moveStep,
+  setMovePulse,
+  setMoveThreshold,
+  setZenGroom,
+  setZenSeconds,
+} from "./moves";
 import { DeadlineContext, getDeadlineDays, setDeadlineDays } from "./deadline";
 import { reconcileLinks, unlinkSeries } from "./links";
 import {
@@ -178,6 +190,8 @@ export function App() {
   const [rulesOpen, setRulesOpen] = useState(false);
   const [moveThreshold, setMoveThresholdState] = useState(getMoveThreshold);
   const [movePulse, setMovePulseState] = useState(getMovePulse);
+  const [zenGroom, setZenGroomState] = useState(getZenGroom);
+  const [zenSeconds, setZenSecondsState] = useState(getZenSeconds);
   const [deadlineDays, setDeadlineDaysState] = useState(getDeadlineDays);
   // wpis przeniesiony po raz N-ty → pełna edycja z kursorem w tytule i podpowiedzią „prosty krok”
   const [stuckId, setStuckId] = useState<string | null>(null);
@@ -388,6 +402,8 @@ export function App() {
     tagColorsVer,
     moveThreshold,
     movePulse,
+    zenGroom,
+    zenSeconds,
     deadlineDays,
     workFields,
     prodHours,
@@ -486,6 +502,12 @@ export function App() {
 
   /** N-te przeniesienie: krótka informacja i pełna edycja z kursorem w tytule („zacznij od prostego kroku”). */
   const promptMoved = (e: CalEvent) => {
+    // tryb skupienia (ustawienie): pełny ekran z blokadą „Pomiń” zamiast okna edycji
+    if (getZenGroom()) {
+      setMenu(null);
+      setZen(e);
+      return;
+    }
     sync.notify(`„${e.title}” — ${e.moves}. przeniesienie`, "warn");
     // przegląd dnia zostaje (chowa się na czas edycji, jak przy zwykłym otwarciu wpisu) i wraca po zamknięciu okna
     setMenu(null);
@@ -494,6 +516,9 @@ export function App() {
     setDraft(draftFromEvent(e));
     setStuckId(e.id);
   };
+
+  /** Tryb skupienia: zapis nowej nazwy / estymaty / kolejnych kroków (notatka). */
+  const [zen, setZen] = useState<CalEvent | null>(null);
 
   /** Kliknięcie etykiety epiku na wpisie → szczegóły epiku. */
   // stała funkcja (tylko settery) — kontekst EpicOpenContext nie zmienia się przy każdym renderze App
@@ -1584,6 +1609,27 @@ export function App() {
       <Toast notice={sync.notice} />
       <Cheers />
       <AnimatePresence>
+        {zen && (
+          <ZenGroom
+            key={zen.id}
+            event={zen}
+            seconds={zenSeconds}
+            onSave={(r) => {
+              const id = zen.id;
+              setZen(null);
+              void patchEvent(id, { title: r.title, notes: r.notes, estimate: storedEstimate(r.estimate) });
+              sync.notify(`Zapisano: „${r.title}”`);
+            }}
+            onSkip={() => setZen(null)}
+            onNudgeOff={() => {
+              const id = zen.id;
+              setZen(null);
+              void patchEvent(id, { nudgeOff: true });
+            }}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
         {peek && peekProject && (
           <ProjectPeek
             key={peek.id}
@@ -1752,6 +1798,16 @@ export function App() {
             onMovePulse={(v) => {
               setMovePulse(v);
               setMovePulseState(v);
+            }}
+            zenGroom={zenGroom}
+            onZenGroom={(on) => {
+              setZenGroom(on);
+              setZenGroomState(on);
+            }}
+            zenSeconds={zenSeconds}
+            onZenSeconds={(n) => {
+              setZenSeconds(n);
+              setZenSecondsState(n);
             }}
             deadlineDays={deadlineDays}
             onDeadlineDays={(v) => {

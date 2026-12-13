@@ -272,6 +272,11 @@ logowanie Google bez własnego serwera (Google Identity Services).
 
 ### Licznik przeniesień
 
+- **Tryb skupienia** (domyślnie włączony): podpowiedź „prosty krok” to pełny ekran bez rozpraszaczy — nowa nazwa
+  (pierwszy, mały krok), estymata i „kolejne kroki” (do notatki jako lista). Przez N sekund („ustawienia” →
+  „przenoszenie”, domyślnie 5) nie da się pominąć ani zamknąć (Esc i „pomiń” tylko potrząsają oknem, odliczanie
+  na przycisku); można tylko zapisać zmianę. Potem „pomiń” (Esc) i „nie pytaj przy tym wpisie”. Wyłączony =
+  dawne okno pełnej edycji z kursorem w tytule.
 - **Serce:** w przeglądzie dnia licznik ↷N wpisu przeniesionego więcej niż N razy („ustawienia” → „przenoszenie”,
   domyślnie 20) jest czerwony i pulsuje jak serce (podwójne „tuk-tuk”).
 - Wpis liczy, ile razy trafił na inny dzień (przeciągnięcie, „>”/„>>”, zmiana daty, przeniesienie w Google).

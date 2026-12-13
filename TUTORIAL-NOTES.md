@@ -29,6 +29,8 @@ Format wpisu: **gdzie** → **co zrobić** → **co się stanie**, w nawiasie we
 
 ### Wpisy
 
+- **Tryb skupienia** (v0.62.0): przenieś wpis po raz N-ty (domyślnie 10.) — cały ekran pyta o pierwszy, mały krok;
+  przez 5 s nie da się uciec, tylko przemyśleć i przepisać nazwę (Enter) albo dopisać kolejne kroki.
 - **Jedno zdanie** (szukaj, „/”): „dentysta jutro 14:30 1h #wizyta” tworzy wpis z datą, godziną, długością i tagiem.
 - **„!” na początku tytułu** daje tag „ważne” (czerwony „!” w przeglądzie dnia).
 - **Prawy przycisk myszy na wpisie**: menu z kolorami, tagami, „Edytuj”, „Usuń”.

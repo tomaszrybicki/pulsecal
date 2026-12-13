@@ -3,6 +3,20 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.62.0] – 2026-12-13: tryb skupienia przy „prostym kroku”
+
+- **Pełny ekran zamiast okna edycji:** gdy wpis wraca N-ty raz (podpowiedź „prosty krok”), cały ekran zajmuje
+  spokojne okno bez rozpraszaczy: pytanie „Jaki jest pierwszy, mały krok?”, stara nazwa przekreślona, duże pole
+  na nową nazwę (stara jest zaznaczona — od razu piszesz), „ile to zajmie?” (5min / 30min / 1h / 2h+) i pole
+  „kolejne kroki” — każdy w nowej linii, trafiają do notatki wpisu jako lista. W tle powoli oddycha miękka plama.
+- **Blokada na przemyślenie:** przez 5 sekund (ustawienie) nie da się pominąć ani zamknąć — Esc i „pomiń”
+  tylko potrząsają oknem, a przycisk pokazuje odliczanie z kółkiem („pomiń za 4 s”). W tym czasie można jedynie
+  zapisać zmienioną nazwę, estymatę albo kroki. Potem pojawia się „pomiń” (Esc) i „nie pytaj przy tym wpisie”.
+  Enter zapisuje (w polu kroków Ctrl+Enter).
+- **Ustawienia → „przenoszenie”:** przełącznik „Podpowiedź „prosty krok” na pełnym ekranie (tryb skupienia)”
+  (domyślnie włączony; wyłączony = dawne okno edycji) i „Czas na przemyślenie, zanim da się pominąć (sekundy)”
+  (domyślnie 5; 0 = „pomiń” od razu). Oba są w kopii ustawień w Google.
+
 ## [0.61.0] – 2026-12-08: licznik przeniesień bije jak serce
 
 - **Często odkładane wpisy pulsują:** w przeglądzie dnia licznik przeniesień (↷N) wpisu przeniesionego więcej
