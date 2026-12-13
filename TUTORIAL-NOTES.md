@@ -37,6 +37,8 @@ Format wpisu: **gdzie** → **co zrobić** → **co się stanie**, w nawiasie we
 - **Pole godziny** (v0.55.0): można wpisać „930”, „9”, „21” i Enter; przy godzinie końca lista pokazuje długość.
 - **Deadline** (v0.55.0, v0.56.1): plakietka z liczbą dni od dnia wpisu do deadline'u — przenieś wpis i patrz,
   jak się zmienia; minus = wpis wypada po terminie. Kolor zależy od progu w ustawieniach.
+- **Złota pochwała** (v0.63.0): zamknij albo usuń wpis przeniesiony 10+ razy — licznik ↷N się przekreśla
+  i jest „W końcu zrobione!”; do tego osiągnięcia „Ruszone z miejsca”, „Koniec odkładania” i ukryty „Feniks”.
 - **„wyłącz podpowiedź”** (v0.51.0) przy liczniku ↷: wpis przestaje pytać o „prosty krok” po N przeniesieniach.
 
 ### Kalendarz

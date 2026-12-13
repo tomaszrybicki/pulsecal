@@ -4,9 +4,12 @@ import { onCheer, type Achievement, type Cheer } from "../cheers";
 import { animOff, tr } from "../motionPrefs";
 
 const CHEER_MS = 1700;
+/** Pochwała za długo przekładany wpis wisi dłużej. */
+const LONG_MS = 3000;
 const AWARD_MS = 3400;
 /** Iskierki wokół dymka (kąty w stopniach). */
 const SPARKS = [0, 45, 90, 135, 180, 225, 270, 315];
+const LONG_SPARKS = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
 
 /**
  * Zachęty u góry ekranu: mały, sprężysty dymek („Świetna robota!”, „On fire! 🔥 ×3”) i pod nim nowe
@@ -34,7 +37,7 @@ export function Cheers() {
   // dymek znika po chwili; kolejny (seria) przedłuża go i „podskakuje” od nowa
   useEffect(() => {
     if (!cheer) return;
-    const t = window.setTimeout(() => setCheer(null), CHEER_MS);
+    const t = window.setTimeout(() => setCheer(null), cheer.tone === "long" ? LONG_MS : CHEER_MS);
     return () => window.clearTimeout(t);
   }, [cheer]);
 
@@ -71,13 +74,24 @@ export function Cheers() {
               animate={{ scale: 1, rotate: 0 }}
               transition={tr({ type: "spring", stiffness: 640, damping: 13 })}
             >
+              {cheer.moves !== undefined && (
+                <s className="cheer-moves" aria-label={`przenoszone ${cheer.moves} razy`}>
+                  ↷{cheer.moves}
+                </s>
+              )}
               {cheer.text}
-              {cheer.combo >= 2 && <b className="cheer-combo">×{cheer.combo}</b>}
+              {cheer.combo >= 2 && cheer.tone !== "long" && <b className="cheer-combo">×{cheer.combo}</b>}
             </motion.span>
             {!still && (
               <span key={`s${cheer.id}`} className="cheer-sparks" aria-hidden>
-                {SPARKS.map((deg, i) => (
-                  <i key={deg} style={{ ["--a" as string]: `${deg + (cheer.id % 3) * 15}deg`, ["--d" as string]: `${i % 2 ? 30 : 40}px` }} />
+                {(cheer.tone === "long" ? LONG_SPARKS : SPARKS).map((deg, i) => (
+                  <i
+                    key={deg}
+                    style={{
+                      ["--a" as string]: `${deg + (cheer.id % 3) * 15}deg`,
+                      ["--d" as string]: `${(i % 2 ? 30 : 40) * (cheer.tone === "long" ? 1.5 : 1)}px`,
+                    }}
+                  />
                 ))}
               </span>
             )}

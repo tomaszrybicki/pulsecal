@@ -2,13 +2,17 @@
  * Zachęty i mini-osiągnięcia. Po zamknięciu zadania / epiku (status „zrobione”) albo usunięciu wpisu / zadania
  * u góry ekranu na chwilę wyskakuje sprężysty „dymek” („Świetna robota!”, kilka pod rząd → „On fire!”), a za
  * kamienie milowe — osiągnięcie (lista w ustawieniach → „osiągnięcia”). Dymek nie łapie kliknięć.
+ * Wpis przeniesiony co najmniej tyle razy, ile wynosi próg „prostego kroku” (moves.ts), dostaje przy zamknięciu
+ * albo usunięciu osobną, złotą pochwałę z przekreślonym licznikiem ↷N i własne osiągnięcia.
  * Liczniki i zdobyte osiągnięcia tylko na tym urządzeniu (localStorage), bez kopii w Google.
  */
+import { getMoveThreshold } from "./moves";
 import { addDays, isoDate } from "./time";
 
 export type WinKind = "done" | "delete";
 export type WinSource = "event" | "task" | "epic";
-export type Win = { kind: WinKind; source: WinSource };
+/** `moves`: ile razy zamykany / usuwany wpis przeniesiono (zadanie: najwięcej z jego wpisów). */
+export type Win = { kind: WinKind; source: WinSource; moves?: number };
 
 export type CheerMode = "all" | "awards" | "off";
 export const CHEER_MODES: [CheerMode, string][] = [
@@ -17,7 +21,7 @@ export const CHEER_MODES: [CheerMode, string][] = [
   ["off", "nic"],
 ];
 
-export type CheerTone = "done" | "del" | "fire" | "epic";
+export type CheerTone = "done" | "del" | "fire" | "epic" | "long";
 
 export type Cheer = {
   id: number;
@@ -26,6 +30,8 @@ export type Cheer = {
   tone: CheerTone;
   /** Ile pod rząd (bez dłuższej przerwy). */
   combo: number;
+  /** Długo przekładany wpis (ton „long”): ile razy go przeniesiono. */
+  moves?: number;
   unlocked: Achievement[];
 };
 
@@ -45,6 +51,9 @@ export type Stats = {
   bestDayStreak: number;
   early: number;
   night: number;
+  /** Zamknięte / usunięte wpisy przeniesione co najmniej STUCK razy i najwięcej przeniesień takiego wpisu. */
+  unstuck: number;
+  maxMoves: number;
   /** id osiągnięcia → kiedy zdobyte (ms). */
   unlocked: Record<string, number>;
 };
@@ -76,6 +85,9 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "streak3", icon: "📅", name: "Trzy dni z rzędu", desc: "Coś zamknięte albo usunięte 3 dni pod rząd.", goal: (s) => [s.bestDayStreak, 3] },
   { id: "streak7", icon: "🌈", name: "Tydzień w rytmie", desc: "7 dni pod rząd.", goal: (s) => [s.bestDayStreak, 7] },
   { id: "hundred", icon: "💯", name: "Setka", desc: "100 zamkniętych albo usuniętych łącznie.", goal: (s) => [s.total, 100] },
+  { id: "unstuck", icon: "🪨", name: "Ruszone z miejsca", desc: "Zamknij albo usuń wpis przeniesiony co najmniej 10 razy.", goal: (s) => [s.unstuck, 1] },
+  { id: "unstuck5", icon: "🦋", name: "Koniec odkładania", desc: "5 wpisów przeniesionych co najmniej 10 razy — zamkniętych albo usuniętych.", goal: (s) => [s.unstuck, 5] },
+  { id: "phoenix", icon: "🏆", name: "Feniks", desc: "Zamknij albo usuń wpis przeniesiony 20 razy albo więcej.", secret: true, goal: (s) => [s.maxMoves, 20] },
   { id: "early", icon: "🐦", name: "Ranny ptaszek", desc: "Zamknij albo usuń coś między 4:00 a 7:00.", secret: true, goal: (s) => [s.early, 1] },
   { id: "night", icon: "🌙", name: "Nocna zmiana", desc: "Zamknij albo usuń coś po 23:00.", secret: true, goal: (s) => [s.night, 1] },
 ];
@@ -84,6 +96,8 @@ const STATS = "pulsecal:wins";
 const MODE = "pulsecal:cheers";
 /** Maks. przerwa między kolejnymi, żeby liczyły się „pod rząd”. */
 const COMBO_MS = 2 * 60_000;
+/** Od tylu przeniesień wpis liczy się do osiągnięć „Ruszone z miejsca” / „Koniec odkładania”. */
+const STUCK = 10;
 
 const fresh = (): Stats => ({
   v: 1,
@@ -99,6 +113,8 @@ const fresh = (): Stats => ({
   bestDayStreak: 0,
   early: 0,
   night: 0,
+  unstuck: 0,
+  maxMoves: 0,
   unlocked: {},
 });
 
@@ -147,6 +163,8 @@ const TWO = ["Dwa z rzędu!", "Rozkręcasz się!"];
 const FIRE = ["On fire! 🔥"];
 const UNSTOPPABLE = ["Nie do zatrzymania!", "Lecisz! 🔥"];
 const TURBO = ["Tryb turbo! ⚡", "Legenda! ⚡"];
+const LONG_DONE = ["W końcu zrobione!", "A jednak zrobione!", "Przestało wisieć!", "Wreszcie odhaczone!"];
+const LONG_DEL = ["W końcu z głowy!", "Odpuszczone — lżej!", "Przestało wisieć!"];
 
 let lastText = "";
 function pick(list: string[]): string {
@@ -155,8 +173,9 @@ function pick(list: string[]): string {
   return lastText;
 }
 
-function message(w: Win, combo: number): { text: string; tone: CheerTone } {
+function message(w: Win, combo: number, long: boolean): { text: string; tone: CheerTone } {
   if (w.kind === "done" && w.source === "epic") return { text: "Epik zamknięty! 🏔️", tone: "epic" };
+  if (long) return { text: pick(w.kind === "done" ? LONG_DONE : LONG_DEL), tone: "long" };
   if (combo >= 7) return { text: pick(TURBO), tone: "fire" };
   if (combo >= 5) return { text: pick(UNSTOPPABLE), tone: "fire" };
   if (combo >= 3) return { text: pick(FIRE), tone: "fire" };
@@ -206,13 +225,23 @@ export function recordWin(w: Win, now = new Date()): void {
   const h = now.getHours();
   if (h >= 4 && h < 7) s.early += 1;
   if (h >= 23 || h < 4) s.night += 1;
+  const moves = w.moves ?? 0;
+  if (moves >= STUCK) s.unstuck += 1;
+  s.maxMoves = Math.max(s.maxMoves, moves);
   const unlocked = ACHIEVEMENTS.filter((a) => !s.unlocked[a.id] && reached(a, s));
   for (const a of unlocked) s.unlocked[a.id] = t;
   saveStats(s);
 
   const mode = getCheerMode();
   if (mode === "off" || (mode === "awards" && !unlocked.length)) return;
-  const m = message(w, combo);
-  const cheer: Cheer = { id: ++seq, text: mode === "all" ? m.text : null, tone: m.tone, combo, unlocked };
+  const m = message(w, combo, moves >= getMoveThreshold());
+  const cheer: Cheer = {
+    id: ++seq,
+    text: mode === "all" ? m.text : null,
+    tone: m.tone,
+    combo,
+    moves: m.tone === "long" ? moves : undefined,
+    unlocked,
+  };
   for (const fn of listeners) fn(cheer);
 }

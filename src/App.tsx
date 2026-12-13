@@ -677,7 +677,7 @@ export function App() {
     if (!before) return;
     peekProjectOf(before.epicId);
     await removeLocal(id);
-    recordWin({ kind: "delete", source: "event" });
+    recordWin({ kind: "delete", source: "event", moves: before.moves });
     sync.requestSync(8000);
     sync.notify(`Usunięto „${before.title}”`, "ok", {
       label: "Cofnij",
@@ -785,6 +785,10 @@ export function App() {
   };
   const peekProject = peek ? projects.find((p) => p.id === peek.projectId) : undefined;
 
+  /** Ile razy przeniesiono wpisy zadania (najwięcej z nich) — do pochwały za długo przekładany wpis. */
+  const taskMoves = (item: WorkItem) =>
+    item.kind === "task" ? Math.max(0, ...(tree.events.get(item.id) ?? []).map((e) => e.moves ?? 0)) : 0;
+
   // szybkie zmiany z listy / tablicy po kolei, każda od aktualnego stanu w bazie
   const patchChain = useRef(Promise.resolve());
   const patchItem = (id: string, patch: Partial<WorkItem>) => {
@@ -796,7 +800,7 @@ export function App() {
         const closing = patch.status === "done" && cur.status !== "done";
         if (closing) peekProjectOf(cur.kind === "epic" ? cur.id : cur.parentId);
         await saveItem({ ...cur, ...patch, ...manual });
-        if (closing) recordWin({ kind: "done", source: cur.kind === "epic" ? "epic" : "task" });
+        if (closing) recordWin({ kind: "done", source: cur.kind === "epic" ? "epic" : "task", moves: taskMoves(cur) });
       }
     });
     sync.requestSync(3000);
@@ -806,7 +810,7 @@ export function App() {
     const prev = tree.byId.get(item.id);
     if (item.status === "done" && prev && prev.status !== "done") {
       peekProjectOf(item.kind === "epic" ? item.id : item.parentId);
-      recordWin({ kind: "done", source: item.kind === "epic" ? "epic" : "task" });
+      recordWin({ kind: "done", source: item.kind === "epic" ? "epic" : "task", moves: taskMoves(item) });
     }
     void saveItem(item);
     sync.requestSync(2000);

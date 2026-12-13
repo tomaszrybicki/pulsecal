@@ -116,6 +116,15 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.63.0: cheer for closing a long-moved entry
+- `Win.moves` (cheers.ts): `deleteEvent` passes the event's `moves`, task closes (`patchItem`, `saveWork`) pass
+  `taskMoves(item)` = max `moves` of the task's linked events (`tree.events`). `moves >= getMoveThreshold()` →
+  tone `long` (gold → green bubble, crossed-out `↷N` chip with a CSS strike animation, 12 sparks, 3 s); epic close
+  still wins. Combo badge hidden for `long`.
+- Stats gained `unstuck` (closed/deleted with moves ≥ 10, fixed `STUCK`) and `maxMoves`; achievements `unstuck`,
+  `unstuck5`, secret `phoenix` (≥ 20). Not retroactive. Checked in the preview by firing `recordWin` directly
+  (stats cleared afterwards); not clicked through a real delete.
+
 ## v0.62.1: leak audit before publishing
 - Tracked files and the whole history (all diffs, author / committer / tagger identities) scanned for keys
   (Google API / OAuth client / tokens / GitHub / private keys), the owner's private e-mail, phone numbers, IPs and

@@ -124,7 +124,9 @@ logowanie Google bez własnego serwera (Google Identity Services).
 - **Zachęty i osiągnięcia** (ustawienia → „zachęty”, tylko to urządzenie): po zamknięciu zadania / epiku
   (status „zrobione”) albo usunięciu wpisu / zadania u góry ekranu na chwilę wyskakuje sprężysty dymek
   („Świetna robota!”, kilka pod rząd → „On fire! 🔥 ×3”, „Nie do zatrzymania!”). Dymek nie łapie kliknięć.
-  15 mini-osiągnięć (2 ukryte); nowe pokazuje się pod dymkiem, a pełna lista z postępem jest pod przyciskiem
+  Zamknięcie albo usunięcie długo przekładanego wpisu (co najmniej tyle przeniesień, ile wynosi próg „prostego
+  kroku”) daje większy, złoty dymek z przekreślonym licznikiem ↷N („W końcu zrobione!”).
+  18 mini-osiągnięć (3 ukryte); nowe pokazuje się pod dymkiem, a pełna lista z postępem jest pod przyciskiem
   „🏆 osiągnięcia”. Do wyboru: „wszystko”, „tylko osiągnięcia” albo „nic”.
 
 ### Tagi

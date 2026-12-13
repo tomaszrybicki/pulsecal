@@ -3,6 +3,18 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.63.0] – 2026-12-13: pochwała za długo przekładany wpis
+
+- **Złota pochwała:** zamknięcie albo usunięcie wpisu przeniesionego co najmniej tyle razy, ile wynosi próg
+  „prostego kroku” (ustawienia → „przenoszenie”, domyślnie 10), pokazuje osobny, większy dymek złoto-zielony:
+  licznik ↷N, który się przekreśla, i „W końcu zrobione!” / „Przestało wisieć!” (przy usunięciu „W końcu z głowy!”).
+  Więcej iskierek i dymek wisi dłużej niż zwykły. Liczy się też zamknięcie zadania, którego wpis był tyle razy
+  przenoszony (bierzemy najczęściej przenoszony wpis zadania).
+- **Nowe osiągnięcia:** 🪨 „Ruszone z miejsca” (wpis przeniesiony co najmniej 10 razy — zamknięty albo usunięty),
+  🦋 „Koniec odkładania” (5 takich wpisów) i ukryte 🏆 „Feniks” (wpis przeniesiony 20 razy albo więcej).
+  Liczą się od tej wersji, wcześniejsze zamknięcia nie.
+- Działa według ustawienia „zachęty”: przy „tylko osiągnięcia” pokazują się same osiągnięcia, przy „nic” nic.
+
 ## [0.62.1] – 2026-12-13: porządki przed publikacją
 
 - Przegląd repozytorium pod kątem wycieków przed publikacją: w kodzie i w całej historii (77 commitów, 67 tagów)

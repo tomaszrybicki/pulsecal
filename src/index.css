@@ -6763,6 +6763,51 @@ html[data-anim="off"] *::after {
   box-shadow: 0 8px 26px rgba(109, 74, 214, 0.35);
 }
 
+/* długo przekładany wpis: złoto → zieleń, przekreślony licznik ↷N */
+.cheer.t-long {
+  --spark: #ffe08a;
+  --spark2: #b8f0cf;
+  padding: 8px 20px;
+  font-size: 1.1rem;
+  background: linear-gradient(115deg, #c47f12, #d9a11e 45%, #2f8f62);
+  box-shadow: 0 10px 30px rgba(196, 127, 18, 0.42);
+  text-shadow: 0 1px 2px rgba(60, 30, 0, 0.3);
+}
+
+.cheer-moves {
+  position: relative;
+  align-self: center;
+  font-family: var(--font);
+  font-style: normal;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: rgba(255, 250, 242, 0.24);
+}
+
+/* kreska przekreślenia „dociąga się” po chwili */
+.cheer-moves::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: #fffaf2;
+  transform-origin: left center;
+  animation: cheer-strike 0.45s 0.25s cubic-bezier(0.3, 0.7, 0.3, 1) backwards;
+}
+
+@keyframes cheer-strike {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 .cheer-text {
   position: relative;
   z-index: 1;
