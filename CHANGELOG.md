@@ -3,6 +3,13 @@
 Każda wersja to jeden commit `vX.Y.Z: …` (treść commita = wpis z tego pliku) i tag `vX.Y.Z`.
 Najnowsze na górze. Opis funkcji aplikacji jest w [FEATURES.md](FEATURES.md).
 
+## [0.62.1] – 2026-12-13: porządki przed publikacją
+
+- Przegląd repozytorium pod kątem wycieków przed publikacją: w kodzie i w całej historii (77 commitów, 67 tagów)
+  nie ma kluczy, tokenów, Client ID, prywatnego e-maila, adresów IP ani nazw sieci; wszystkie commity i tagi
+  mają adres noreply GitHuba. Z instrukcji projektu (CLAUDE.md) zniknęło imię i lokalna ścieżka z nazwą
+  użytkownika Windows.
+
 ## [0.62.0] – 2026-12-13: tryb skupienia przy „prostym kroku”
 
 - **Pełny ekran zamiast okna edycji:** gdy wpis wraca N-ty raz (podpowiedź „prosty krok”), cały ekran zajmuje

@@ -116,6 +116,13 @@ Previous sessions: first Cursor IDE (built the MVP), then Claude in a chat sessi
 code audit and rewrote the data and sync layer, then stopped at the owner's request.
 **Start by reading `CLAUDE.md`.**
 
+## v0.62.1: leak audit before publishing
+- Tracked files and the whole history (all diffs, author / committer / tagger identities) scanned for keys
+  (Google API / OAuth client / tokens / GitHub / private keys), the owner's private e-mail, phone numbers, IPs and
+  network names: nothing found. Identities are all the GitHub noreply address. CLAUDE.md no longer names the
+  owner or the Windows user path. Older commits still contain the first name (also visible in the GitHub
+  username) — not rewritten.
+
 ## v0.62.0: zen mode for the „simple step” prompt
 - `components/ZenGroom.tsx`: full-screen overlay (z 200, opaque paper, breathing / morphing blob). `promptMoved`
   in App opens it when `getZenGroom()` (else the old full editor with the stuck hint). Settings in `moves.ts`:

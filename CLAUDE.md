@@ -7,7 +7,7 @@ future tutorial. Whenever you add one, add a line there (where → what to do �
 
 ## What this is
 Pulsecal is a **Google Calendar clone as a PWA** (installed on iOS through Safari → "Add to Home Screen").
-The owner (Tomasz) writes in Polish, and the UI copy is in Polish.
+The owner writes in Polish, and the UI copy is in Polish.
 
 Product goals, in order:
 1. A Google Calendar clone with a **more responsive design and nicer, "bouncy blob" animations**
@@ -148,7 +148,7 @@ scripts/serve.mjs         owner's always-on server: builds the latest commit int
   but it changes the deployment. It is the only way to avoid logging in again every hour (refresh tokens).
 
 ## Owner's environment
-Windows, the project lives in `C:\Users\Tomasz\Projects\pulsecal`. `node_modules` is installed for win32.
+Windows, the project lives in `%USERPROFILE%\Projects\pulsecal`. `node_modules` is installed for win32.
 Git repo on `master`, pushed to the **public** GitHub repo https://github.com/tomaszrybicki/pulsecal
 (remote `origin`; push `master` and tags after each version: `git push origin master --follow-tags`).
 **Always-on server (owner's request):** `scripts/serve.mjs` starts at Windows logon (shortcut
